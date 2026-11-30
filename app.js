@@ -5,8 +5,9 @@
   var root = document.documentElement;
   var dict = window.AILAN_I18N || {};
   var LANGS = ["kk", "ru", "en"];
-  var KINDS = { text: "data-i18n", alt: "data-i18n-alt", title: "data-i18n-title", content: "data-i18n-content" };
-  var ru = { text: {}, alt: {}, title: {}, content: {} };
+  var KINDS = { text: "data-i18n", alt: "data-i18n-alt", title: "data-i18n-title", content: "data-i18n-content",
+                src: "data-i18n-src" };
+  var ru = { text: {}, alt: {}, title: {}, content: {}, src: {} };
 
   function each(selector, fn) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), fn);
@@ -26,6 +27,8 @@
   each("[data-i18n-alt]", function (el) { ru.alt[el.getAttribute(KINDS.alt)] = el.getAttribute("alt"); });
   each("[data-i18n-title]", function (el) { ru.title[el.getAttribute(KINDS.title)] = el.getAttribute("title"); });
   each("[data-i18n-content]", function (el) { ru.content[el.getAttribute(KINDS.content)] = el.getAttribute("content"); });
+  // Снимки программы: у казахской страницы свои, английской программы нет — там русские.
+  each("[data-i18n-src]", function (el) { ru.src[el.getAttribute(KINDS.src)] = el.getAttribute("src"); });
 
   function translate(lang, kind, key) {
     var own = lang !== "ru" && dict[lang] ? dict[lang][key] : undefined;
@@ -44,6 +47,7 @@
       el.setAttribute("aria-label", v);
     });
     each("[data-i18n-content]", function (el) { el.setAttribute("content", translate(lang, "content", el.getAttribute(KINDS.content))); });
+    each("[data-i18n-src]", function (el) { el.setAttribute("src", translate(lang, "src", el.getAttribute(KINDS.src))); });
     each("[data-lang]", function (btn) { btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang)); });
     root.setAttribute("lang", lang);
     store("ailan.lang", lang);

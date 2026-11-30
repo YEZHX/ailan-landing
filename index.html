@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.title">Ailan — голосовой помощник, который всегда рядом</title>
 <meta name="description" data-i18n-content="meta.description" content="Голосовой ИИ-помощник для компьютера на казахском и русском. Пожилые, незрячие и слабовидящие люди говорят задачу своими словами — Ailan сам нажимает кнопки.">
-<meta name="theme-color" content="#0F1C2E">
+<meta name="theme-color" content="#0A1120">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
 <!-- ?v=2: до 17.09 стили и иконки кешировались на неделю, номер версии заставляет браузер скачать их заново -->
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>
   // Настройки доступности и язык применяются до отрисовки, чтобы страница не мигала.
   try {
@@ -58,12 +58,12 @@
 <section class="hero">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="pill" data-i18n="hero.eyebrow">Голосовой помощник на казахском и русском</p>
+      <p class="pill" data-i18n="hero.eyebrow">Новая версия «Ночь» · казахский и русский</p>
       <h1 class="hero__title" data-i18n="hero.title">Ailan — помощник, который всегда рядом</h1>
-      <p class="hero__lead" data-i18n="hero.lead">Голосовой ИИ-помощник для компьютера. Пожилые, незрячие и слабовидящие люди говорят задачу своими словами, а Ailan сам нажимает кнопки: пишет близким, звонит, находит файлы, напоминает о лекарствах и зовёт на помощь. Всё работает на самом компьютере — без интернета и облака.</p>
+      <p class="hero__lead" data-i18n="hero.lead">Голосовой ИИ-помощник для компьютера. Пожилые, незрячие и слабовидящие люди говорят задачу своими словами, а Ailan сам нажимает кнопки: пишет близким, звонит, читает вслух, находит файлы, напоминает о лекарствах и зовёт на помощь. Всё работает на самом компьютере — без интернета и облака.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#how"><span data-i18n="hero.cta1">Как это работает</span><img src="assets/icons/arrow-right.svg?v=2" alt="" width="16" height="16"></a>
-        <a class="btn btn--ghost" href="#solution" data-i18n="hero.cta2">Узнать больше</a>
+        <a class="btn btn--primary" href="#try"><img src="assets/icons/download.svg?v=3" alt="" width="16" height="16"><span data-i18n="hero.cta1">Скачать бесплатно</span></a>
+        <a class="btn btn--ghost" href="#how" data-i18n="hero.cta2">Как это работает</a>
       </div>
       <div class="trust">
         <span class="trust__faces" aria-hidden="true">
@@ -74,18 +74,11 @@
         <span data-i18n="hero.trust">Разработано в Казахстане с заботой о старшем поколении</span>
       </div>
     </div>
-    <div class="hero__visual" aria-hidden="true">
-      <svg class="hero__moon"><use href="#crescent"/></svg>
-      <div class="device">
-        <div class="device__notch"></div>
-        <p class="device__brand"><svg><use href="#crescent"/></svg>Ailan</p>
-        <p class="device__status"><span class="device__dot"></span><span data-i18n="mock.status">Слушаю</span></p>
-        <p class="bubble bubble--user" data-i18n="mock.q">«Ailan, напиши Айдане, что я дома»</p>
-        <p class="bubble bubble--ailan" data-i18n="mock.a">«Отправить Айдане: „я дома“?»</p>
-        <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <span class="mic"><img src="assets/icons/mic.svg?v=2" alt="" width="36" height="36"></span>
-        <p class="device__hint" data-i18n="mock.hint">Скажите «Ailan» и говорите</p>
-      </div>
+    <div class="hero__visual">
+      <svg class="hero__moon" aria-hidden="true"><use href="#crescent"/></svg>
+      <figure class="shot shot--hero">
+        <img src="assets/img/app-home-ru.jpg" data-i18n-src="hero.shot" width="1218" height="719" data-i18n-alt="hero.shot.alt" alt="Главный экран Ailan: «Готов слушать», быстрые кнопки, близкие и последние дела">
+      </figure>
     </div>
   </div>
 </section>
@@ -99,17 +92,17 @@
     </header>
     <div class="grid grid--3">
       <article class="card card--problem">
-        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=2" alt="" width="20" height="20"></span>
+        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=4" alt="" width="20" height="20"></span>
         <h3 class="h3" data-i18n="problem.c1.title">Сложные программы</h3>
         <p data-i18n="problem.c1.text">Вкладки, скрытые меню и непонятные значки вызывают стресс и мешают сделать даже простое.</p>
       </article>
       <article class="card card--problem">
-        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=2" alt="" width="20" height="20"></span>
+        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=4" alt="" width="20" height="20"></span>
         <h3 class="h3" data-i18n="problem.c2.title">Мелкие кнопки и текст</h3>
         <p data-i18n="problem.c2.text">Интерфейсы рассчитаны на молодых: при слабом зрении и дрожащих руках попасть по кнопке трудно.</p>
       </article>
       <article class="card card--problem">
-        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=2" alt="" width="20" height="20"></span>
+        <span class="icon icon--problem"><img src="assets/icons/x-circle.svg?v=4" alt="" width="20" height="20"></span>
         <h3 class="h3" data-i18n="problem.c3.title">Слишком много настроек</h3>
         <p data-i18n="problem.c3.text">Обновления, всплывающие окна и пароли — и человек снова ждёт, пока приедут дети.</p>
       </article>
@@ -129,7 +122,7 @@
       <img class="photo" src="assets/img/solution.jpg" width="624" height="480" loading="lazy" data-i18n-alt="solution.alt" alt="Пожилая женщина разговаривает по телефону и улыбается">
       <div class="badge-card">
         <span class="icon icon--accent icon--sm"><img src="assets/icons/audio-waveform.svg?v=2" alt="" width="18" height="18"></span>
-        <div><p class="badge-card__title" data-i18n="solution.badge.title">MVP уже работает</p><p class="badge-card__text" data-i18n="solution.badge.text">13 из 13 сценариев приёмки</p></div>
+        <div><p class="badge-card__title" data-i18n="solution.badge.title">Новая версия «Ночь»</p><p class="badge-card__text" data-i18n="solution.badge.text">Пилот от 30 ноября · бесплатно для Windows</p></div>
       </div>
     </div>
     <div class="split__copy">
@@ -137,10 +130,10 @@
       <h2 class="h2" id="solution-title" data-i18n="solution.title">Просто скажите, что вам нужно.</h2>
       <p class="lead" data-i18n="solution.lead">Не нужно искать кнопки, меню и пароли. Скажите «Ailan» или нажмите на микрофон и произнесите задачу на казахском или русском — Ailan сделает остальное.</p>
       <ul class="checks">
-        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=2" alt="" width="12" height="12"></span><span data-i18n="solution.l1">Не нужно искать контакты и кнопки</span></li>
-        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=2" alt="" width="12" height="12"></span><span data-i18n="solution.l2">Никакого мелкого шрифта: всё голосом</span></li>
-        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=2" alt="" width="12" height="12"></span><span data-i18n="solution.l3">Переспрашивает перед отправкой сообщения</span></li>
-        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=2" alt="" width="12" height="12"></span><span data-i18n="solution.l4">Никогда не трогает деньги, банки и покупки</span></li>
+        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=4" alt="" width="12" height="12"></span><span data-i18n="solution.l1">Не нужно искать контакты и кнопки</span></li>
+        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=4" alt="" width="12" height="12"></span><span data-i18n="solution.l2">Никакого мелкого шрифта: всё голосом</span></li>
+        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=4" alt="" width="12" height="12"></span><span data-i18n="solution.l3">Переспрашивает перед отправкой сообщения</span></li>
+        <li><span class="icon icon--ok"><img src="assets/icons/check-circle.svg?v=4" alt="" width="12" height="12"></span><span data-i18n="solution.l4">Никогда не трогает деньги, банки и покупки</span></li>
       </ul>
     </div>
   </div>
@@ -177,12 +170,30 @@
       <article class="card">
         <span class="icon icon--accent"><img src="assets/icons/circle-x.svg?v=2" alt="" width="24" height="24"></span>
         <h3 class="h3" data-i18n="features.f5.title">Помощь в экстренной ситуации</h3>
-        <p data-i18n="features.f5.text">«Помогите» — Ailan пишет и звонит доверенному человеку.</p>
+        <p data-i18n="features.f5.text">«Помогите» — одно «да», и Ailan пишет до трёх близким и звонит первому из них.</p>
       </article>
       <article class="card">
         <span class="icon icon--accent"><img src="assets/icons/brain-circuit.svg?v=2" alt="" width="24" height="24"></span>
         <h3 class="h3" data-i18n="features.f6.title">Казахский и русский ИИ</h3>
         <p data-i18n="features.f6.text">Понимает живую речь и отвечает на том языке, на котором к нему обратились. Распознавание и понимание работают на компьютере — без интернета.</p>
+      </article>
+      <article class="card card--new">
+        <span class="icon icon--accent"><img src="assets/icons/book-open.svg?v=1" alt="" width="24" height="24"></span>
+        <p class="tag" data-i18n="features.new">Новое</p>
+        <h3 class="h3" data-i18n="features.f7.title">Чтение вслух</h3>
+        <p data-i18n="features.f7.text">«Прочитай, что на экране» или «Что мне написали?» — Ailan читает страницу или последние сообщения в чате. Казахский текст — казахским голосом.</p>
+      </article>
+      <article class="card card--new">
+        <span class="icon icon--accent"><img src="assets/icons/zoom-in.svg?v=1" alt="" width="24" height="24"></span>
+        <p class="tag" data-i18n="features.new">Новое</p>
+        <h3 class="h3" data-i18n="features.f8.title">Крупный экран</h3>
+        <p data-i18n="features.f8.text">«Увеличь экран» — включается экранная лупа Windows. «Сделай мельче» и «Выключи лупу» — и всё как было.</p>
+      </article>
+      <article class="card card--new">
+        <span class="icon icon--accent"><img src="assets/icons/keyboard.svg?v=1" alt="" width="24" height="24"></span>
+        <p class="tag" data-i18n="features.new">Новое</p>
+        <h3 class="h3" data-i18n="features.f9.title">Печать и повтор</h3>
+        <p data-i18n="features.f9.text">«Напечатай: поздравляю с праздником» — Ailan наберёт текст в открытом окне. «Повтори» — ещё раз скажет последний ответ.</p>
       </article>
     </div>
   </div>
@@ -196,14 +207,38 @@
       <p class="lead" data-i18n="how.lead">Три шага, чтобы пользоваться компьютером без стресса.</p>
     </header>
     <ol class="grid grid--3 steps">
-      <li class="step"><span class="step__num">01</span><h3 class="h3" data-i18n="how.s1.title">Скажите</h3><p data-i18n="how.s1.text">Скажите «Ailan» или нажмите на микрофон и произнесите задачу на казахском или русском.</p></li>
+      <li class="step"><span class="step__num">01</span><h3 class="h3" data-i18n="how.s1.title">Скажите</h3><p data-i18n="how.s1.text">Скажите «Ailan» или нажмите на луну и произнесите задачу на казахском или русском.</p></li>
       <li class="step"><span class="step__num">02</span><h3 class="h3" data-i18n="how.s2.title">Ailan понимает</h3><p data-i18n="how.s2.text">Распознаёт живую речь и понимает, что нужно сделать, даже если сказано своими словами.</p></li>
       <li class="step"><span class="step__num">03</span><h3 class="h3" data-i18n="how.s3.title">Получите результат</h3><p data-i18n="how.s3.text">Ailan сам нажимает кнопки, проверяет результат и говорит вслух, что сделал.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="section section--white" id="elderly" aria-labelledby="elderly-title">
+<section class="section section--white" id="screens" aria-labelledby="screens-title">
+  <div class="container">
+    <header class="section__head">
+      <p class="pill" data-i18n="screens.eyebrow">Новая версия «Ночь»</p>
+      <h2 class="h2" id="screens-title" data-i18n="screens.title">Так выглядит Ailan</h2>
+      <p class="lead" data-i18n="screens.lead">Спокойное тёмное окно, крупные кнопки и красная SOS всегда на виду. Светлая тема «День» и крупный текст — в настройках.</p>
+    </header>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/img/app-confirm-ru.jpg" data-i18n-src="screens.s1.src" width="1218" height="719" loading="lazy" data-i18n-alt="screens.s1" alt="Перед отправкой Ailan называет, кому и что пишет. Ответить можно голосом: «да» или «нет».">
+        <figcaption data-i18n="screens.s1">Перед отправкой Ailan называет, кому и что пишет. Ответить можно голосом: «да» или «нет».</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/app-people-ru.jpg" data-i18n-src="screens.s2.src" width="1218" height="719" loading="lazy" data-i18n-alt="screens.s2" alt="Близкие под рукой: позвонить или написать одной кнопкой. Отмечено, кто получает SOS.">
+        <figcaption data-i18n="screens.s2">Близкие под рукой: позвонить или написать одной кнопкой. Отмечено, кто получает SOS.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/app-sos-ru.jpg" data-i18n-src="screens.s3.src" width="1218" height="719" loading="lazy" data-i18n-alt="screens.s3" alt="SOS: одно «да» — сообщение всем выбранным близким и звонок первому из них.">
+        <figcaption data-i18n="screens.s3">SOS: одно «да» — сообщение всем выбранным близким и звонок первому из них.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="elderly" aria-labelledby="elderly-title">
   <div class="container split split--reverse">
     <div class="split__copy">
       <p class="pill" data-i18n="elderly.eyebrow">Для пожилых</p>
@@ -213,7 +248,7 @@
         <li><span class="icon icon--accent icon--xs"><img src="assets/icons/shield-check.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="elderly.e1.title">Простота</h3><p data-i18n="elderly.e1.text">Одно слово или одна клавиша. Запутаться в меню или нажать не то невозможно.</p></div></li>
         <li><span class="icon icon--accent icon--xs"><img src="assets/icons/shield-check.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="elderly.e2.title">Понятные ответы</h3><p data-i18n="elderly.e2.text">Ailan говорит вслух, что сделал, и переспрашивает перед важными действиями.</p></div></li>
         <li><span class="icon icon--accent icon--xs"><img src="assets/icons/shield-check.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="elderly.e3.title">Родной язык</h3><p data-i18n="elderly.e3.text">Понимает казахский и русский и отвечает на том языке, на котором к нему обратились.</p></div></li>
-        <li><span class="icon icon--accent icon--xs"><img src="assets/icons/shield-check.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="elderly.e4.title">Самостоятельность</h3><p data-i18n="elderly.e4.text">Написать внукам или включить любимую песню можно без помощи детей.</p></div></li>
+        <li><span class="icon icon--accent icon--xs"><img src="assets/icons/shield-check.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="elderly.e4.title">Самостоятельность</h3><p data-i18n="elderly.e4.text">Написать внукам, послушать их ответ или найти фото можно без помощи детей.</p></div></li>
       </ul>
     </div>
     <div class="split__media">
@@ -238,7 +273,7 @@
       <article class="card card--dark">
         <span class="icon icon--dark"><img src="assets/icons/sparkles.svg?v=2" alt="" width="20" height="20"></span>
         <h3 class="h3" data-i18n="access.a2.title">Всё слышно</h3>
-        <p data-i18n="access.a2.text">Ailan озвучивает результат, а перед отправкой называет, кому и что он пишет.</p>
+        <p data-i18n="access.a2.text">Ailan озвучивает результат, читает вслух экран и сообщения, а перед отправкой называет, кому и что пишет.</p>
       </article>
       <article class="card card--dark">
         <span class="icon icon--dark"><img src="assets/icons/sparkles.svg?v=2" alt="" width="20" height="20"></span>
@@ -250,7 +285,7 @@
   </div>
 </section>
 
-<section class="section" id="family" aria-labelledby="family-title">
+<section class="section section--white" id="family" aria-labelledby="family-title">
   <div class="container split">
     <div class="split__media">
       <img class="photo" src="assets/img/family.jpg" width="624" height="540" loading="lazy" data-i18n-alt="family.alt" alt="Дочь и пожилая мама смеются, сидя на диване">
@@ -262,13 +297,13 @@
       <ul class="points">
         <li><span class="icon icon--ink icon--xs"><img src="assets/icons/sparkles.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="family.f1.title">Связь в любое время</h3><p data-i18n="family.f1.text">Родители сами напишут вам голосом в WhatsApp или Telegram.</p></div></li>
         <li><span class="icon icon--ink icon--xs"><img src="assets/icons/sparkles.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="family.f2.title">Спокойствие на расстоянии</h3><p data-i18n="family.f2.text">Напоминания о таблетках и визитах к врачу прозвучат вовремя.</p></div></li>
-        <li><span class="icon icon--ink icon--xs"><img src="assets/icons/sparkles.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="family.f3.title">Помощь в беде</h3><p data-i18n="family.f3.text">На слово «Помогите» Ailan напишет и позвонит доверенному человеку.</p></div></li>
+        <li><span class="icon icon--ink icon--xs"><img src="assets/icons/sparkles.svg?v=2" alt="" width="14" height="14"></span><div><h3 class="h4" data-i18n="family.f3.title">Помощь в беде</h3><p data-i18n="family.f3.text">На слово «Помогите» Ailan напишет до трёх доверенным людям и позвонит первому.</p></div></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section section--white" id="kazakh" aria-labelledby="kazakh-title">
+<section class="section" id="kazakh" aria-labelledby="kazakh-title">
   <div class="container split">
     <div class="split__copy">
       <p class="pill" data-i18n="kazakh.eyebrow">ИИ на казахском языке</p>
@@ -346,11 +381,12 @@
       <a class="btn btn--primary" href="https://github.com/YEZHX/ailan-landing/releases/latest/download/Ailan-Windows.zip" download><img src="assets/icons/download.svg?v=3" alt="" width="16" height="16"><span data-i18n="cta.download">Скачать для Windows</span></a>
       <a class="btn btn--ghost" href="#how"><span data-i18n="cta.btn1">Как это работает</span></a>
     </div>
-    <p class="cta__note" data-i18n="cta.size">ZIP-архив, 1,8 ГБ · версия пилота</p>
+    <p class="cta__note" data-i18n="cta.size">ZIP-архив, 1,8 ГБ · версия от 30 ноября 2026</p>
     <ol class="cta__steps">
       <li data-i18n="cta.s1">Распакуйте архив: правая кнопка мыши → «Извлечь всё».</li>
       <li data-i18n="cta.s2">В распакованной папке дважды щёлкните install.cmd — Ailan появится в «Пуске» и на рабочем столе.</li>
       <li data-i18n="cta.s3">Если Windows покажет предупреждение, нажмите «Подробнее» → «Выполнить в любом случае»: у пилотной версии пока нет цифровой подписи.</li>
+      <li data-i18n="cta.s4">При первом запуске Ailan познакомится: спросит язык, имя и близких — пара минут. Прошлая версия обновится, близкие сохранятся.</li>
     </ol>
     <p class="cta__note" data-i18n="cta.req">Нужно: Windows 10/11 64-бит, 8 ГБ памяти, 2 ГБ на диске, микрофон. Для сообщений и звонков — WhatsApp или Telegram для компьютера.</p>
     <p class="cta__survey"><a href="#survey" data-i18n="cta.survey">Скачали или только присматриваетесь? Ответьте на анкету — это минута</a></p>
@@ -507,7 +543,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=6"></script>
-<script src="app.js?v=3"></script>
+<script src="i18n.js?v=7"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
