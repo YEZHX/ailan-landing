@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
 <!-- ?v=2: до 17.09 стили и иконки кешировались на неделю, номер версии заставляет браузер скачать их заново -->
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>
   // Настройки доступности и язык применяются до отрисовки, чтобы страница не мигала.
   try {
@@ -24,7 +24,7 @@
 <body>
 <!-- Логотип Ailan — полумесяц («Ай» — луна). Контур снят с логотипа: вырез смещён вправо
      на 0,241 радиуса и чуть вверх, радиус выреза 0,751 внешнего. -->
-<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="crescent" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M2 50a48 48 0 1 0 96 0a48 48 0 1 0-96 0ZM25.52 49.38a36.05 36.05 0 1 0 72.1 0a36.05 36.05 0 1 0-72.1 0Z"/></symbol></svg>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="crescent" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M2 50a48 48 0 1 0 96 0a48 48 0 1 0-96 0ZM25.52 49.38a36.05 36.05 0 1 0 72.1 0a36.05 36.05 0 1 0-72.1 0Z"/></symbol><symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M1 11h2M21 11h2"/><path d="M8 7c0-1.2 1-1.3 1-2.5M12 7c0-1.2 1-1.3 1-2.5M16 7c0-1.2 1-1.3 1-2.5"/></symbol><symbol id="i-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M10.4 7.6h.01M13.6 7.6h.01"/><path d="M10.6 9.8a2 2 0 0 0 2.8 0"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></symbol><symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="3.6"/><circle cx="18" cy="15" r="3.6"/><path d="M9.6 15a2.4 2.4 0 0 1 4.8 0"/><path d="M2.6 13.5 5 6h2M21.4 13.5 19 6h-2"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.4 8.6 2 12 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol></svg>
 <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
 
 <header class="header" id="top">
@@ -120,10 +120,23 @@
 <section class="section" id="solution" aria-labelledby="solution-title">
   <div class="container split">
     <div class="split__media">
-      <img class="photo" src="assets/img/solution.jpg" width="624" height="480" loading="lazy" data-i18n-alt="solution.alt" alt="Пожилая женщина разговаривает по телефону и улыбается">
-      <div class="badge-card">
-        <span class="icon icon--accent icon--sm"><img src="assets/icons/audio-waveform.svg?v=2" alt="" width="18" height="18"></span>
-        <div><p class="badge-card__title" data-i18n="solution.badge.title">Новая версия «Ночь»</p><p class="badge-card__text" data-i18n="solution.badge.text">Пилот от 30 ноября · бесплатно для Windows</p></div>
+      <div class="scene" data-scene>
+        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
+        <div class="scene__script">
+          <div class="scene__who"><span class="scene__avatar" style="--c:#F6A6B8"><svg aria-hidden="true"><use href="#i-pot"/></svg></span><div><p class="scene__name" data-i18n="scene.a1.who">Мадина, 36</p><p class="scene__ctx" data-i18n="scene.a1.ctx">Готовит ужин — руки в тесте</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.a1.q">«Ailan, напиши Арману, что ужин через двадцать минут»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.a1.a">Отправить Арману: «ужин через 20 минут»?</span></p>
+          <p class="bubble bubble--user scene__step scene__yes" style="--d:4.2s" data-i18n="scene.yes">Да</p>
+          <p class="scene__done scene__step" style="--d:5.4s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.a1.done">Отправлено · WhatsApp</span></p>
+        </div>
+        <div class="scene__script" hidden>
+          <div class="scene__who"><span class="scene__avatar" style="--c:#8FD0FF"><svg aria-hidden="true"><use href="#i-baby"/></svg></span><div><p class="scene__name" data-i18n="scene.a2.who">Даурен, 41</p><p class="scene__ctx" data-i18n="scene.a2.ctx">Укачивает малыша — руки заняты</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.a2.q">«Ailan, позвони маме»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.a2.a">Звоню маме в Telegram.</span></p>
+          <p class="scene__done scene__step" style="--d:4.2s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.a2.done">Звонок начат</span></p>
+        </div>
+        <div class="scene__pager" aria-hidden="true"><i class="is-on"></i><i></i></div>
       </div>
     </div>
     <div class="split__copy">
@@ -253,7 +266,23 @@
       </ul>
     </div>
     <div class="split__media">
-      <img class="photo" src="assets/img/elderly.jpg" width="624" height="540" loading="lazy" data-i18n-alt="elderly.alt" alt="Пожилая женщина в платке улыбается, сидя дома на диване">
+      <div class="scene" data-scene>
+        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
+        <div class="scene__script">
+          <div class="scene__who"><span class="scene__avatar" style="--c:#FFC94D"><svg aria-hidden="true"><use href="#i-glasses"/></svg></span><div><p class="scene__name" data-i18n="scene.b1.who">Марат-ата, 74</p><p class="scene__ctx" data-i18n="scene.b1.ctx">Плохо видит мелкий текст</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.b1.q">«Что мне написали?»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.b1.a">Алихан пишет: «Ата, я получил пятёрку!»</span></p>
+          <p class="scene__done scene__step" style="--d:4.2s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.b1.done">Прочитано вслух</span></p>
+        </div>
+        <div class="scene__script" hidden>
+          <div class="scene__who"><span class="scene__avatar" style="--c:#C7A6FF"><svg aria-hidden="true"><use href="#i-pill"/></svg></span><div><p class="scene__name" data-i18n="scene.b2.who">Роза-апа, 68</p><p class="scene__ctx" data-i18n="scene.b2.ctx">Принимает лекарства по часам</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.b2.q">«Напомни выпить лекарство в восемь вечера»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.b2.a">Хорошо, напомню в 20:00.</span></p>
+          <p class="scene__done scene__step" style="--d:4.2s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.b2.done">Напоминание сохранено</span></p>
+        </div>
+        <div class="scene__pager" aria-hidden="true"><i class="is-on"></i><i></i></div>
+      </div>
     </div>
   </div>
 </section>
@@ -289,7 +318,23 @@
 <section class="section section--white" id="family" aria-labelledby="family-title">
   <div class="container split">
     <div class="split__media">
-      <img class="photo" src="assets/img/family.jpg" width="624" height="540" loading="lazy" data-i18n-alt="family.alt" alt="Дочь и пожилая мама смеются, сидя на диване">
+      <div class="scene" data-scene>
+        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
+        <div class="scene__script">
+          <div class="scene__who"><span class="scene__avatar" style="--c:#8FE3B5"><svg aria-hidden="true"><use href="#i-book"/></svg></span><div><p class="scene__name" data-i18n="scene.c1.who">Алихан, 9</p><p class="scene__ctx" data-i18n="scene.c1.ctx">Делает уроки</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.c1.q">«Ailan, найди файл домашнее задание»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.c1.a">Нашёл «Домашнее задание», открываю.</span></p>
+          <p class="scene__done scene__step" style="--d:4.2s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.c1.done">Файл открыт</span></p>
+        </div>
+        <div class="scene__script" hidden>
+          <div class="scene__who"><span class="scene__avatar" style="--c:#FFB38A"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg></span><div><p class="scene__name" data-i18n="scene.c2.who">Ерлан, 52</p><p class="scene__ctx" data-i18n="scene.c2.ctx">Не видит экран</p></div></div>
+          <p class="bubble bubble--user scene__step" style="--d:.6s" data-i18n="scene.c2.q">«Прочитай, что на экране»</p>
+          <p class="bubble bubble--ailan scene__step scene__reply" style="--d:1.9s"><span class="scene__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="scene__txt" data-i18n="scene.c2.a">Читаю: «Ерлан, ваша запись к врачу — завтра в 10:00»</span></p>
+          <p class="scene__done scene__step" style="--d:4.2s"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="scene.c2.done">Прочитано вслух</span></p>
+        </div>
+        <div class="scene__pager" aria-hidden="true"><i class="is-on"></i><i></i></div>
+      </div>
     </div>
     <div class="split__copy">
       <p class="pill" data-i18n="family.eyebrow">Для семьи</p>
@@ -552,7 +597,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=8"></script>
-<script src="app.js?v=4"></script>
+<script src="i18n.js?v=9"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -254,13 +254,6 @@ ul, ol { padding: 0; list-style: none; }
 .split__media { position: relative; }
 .photo { width: 100%; border-radius: var(--r-xl); object-fit: cover; }
 
-.badge-card {
-  position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; max-width: 23rem;
-  display: flex; align-items: center; gap: 0.875rem; padding: 0.9375rem 1.125rem;
-  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow);
-}
-.badge-card__title { font: 800 1rem/1.3 var(--head); }
-.badge-card__text { font-size: 0.9375rem; color: var(--ink-2); }
 
 .checks { display: grid; gap: 0.875rem; margin-top: 0.5rem; }
 .checks li { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
@@ -368,6 +361,65 @@ ul, ol { padding: 0; list-style: none; }
 .footer__brand { display: grid; gap: 1rem; max-width: 28rem; }
 .footer__bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--dark-line); font-size: 0.9375rem; }
 
+/* ---------------------------------------------------------------- сцены «сказал — сделано» вместо фото */
+
+.scene { position: relative; overflow: hidden; display: grid; align-content: start; gap: 1.125rem; min-height: 28rem;
+  padding: 1.75rem 1.75rem 3.5rem; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow);
+  background: radial-gradient(26rem 18rem at 100% 0%, rgba(242, 179, 46, 0.14), transparent 62%),
+              linear-gradient(160deg, #16223B 0%, #0C1527 100%); }
+.scene__moon { position: absolute; right: -4rem; bottom: -5rem; width: 18rem; height: 18rem; color: var(--accent); opacity: 0.07; }
+.scene__bar { position: relative; display: flex; align-items: center; gap: 0.5rem; font: 800 1rem/1 var(--head); }
+.scene__logo { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+.scene__wave { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.75rem;
+  border-radius: 999px; background: var(--ok); color: #7BE0AE; font: 700 0.8125rem/1 var(--body); }
+.scene__bars { display: inline-flex; align-items: center; gap: 3px; height: 0.875rem; }
+.scene__bars i { width: 3px; height: 40%; border-radius: 2px; background: currentColor; animation: scene-bars 1s ease-in-out infinite; }
+.scene__bars i:nth-child(2) { animation-delay: -0.8s; }
+.scene__bars i:nth-child(3) { animation-delay: -0.6s; }
+.scene__bars i:nth-child(4) { animation-delay: -0.4s; }
+.scene__bars i:nth-child(5) { animation-delay: -0.2s; }
+.scene__script { position: relative; display: grid; gap: 0.875rem; }
+.scene__script[hidden] { display: none; }
+.scene__who { display: flex; align-items: center; gap: 0.875rem; margin-block: 0.25rem 0.375rem; }
+.scene__avatar { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--c); color: var(--gold-ink); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.06); }
+.scene__avatar svg { width: 1.75rem; height: 1.75rem; }
+.scene__name { font: 800 1.125rem/1.3 var(--head); }
+.scene__ctx { font-size: 0.9375rem; color: var(--muted); }
+.scene .bubble { max-width: 88%; font-size: 1.0625rem; }
+.scene .bubble--user { justify-self: end; background: var(--accent-soft); border: 1px solid rgba(242, 179, 46, 0.5);
+  border-radius: 1.125rem 1.125rem 0.375rem 1.125rem; }
+.scene .bubble--ailan { justify-self: start; border-radius: 1.125rem 1.125rem 1.125rem 0.375rem; }
+.scene__reply { display: grid; }
+.scene__reply > * { grid-area: 1 / 1; }
+.scene__dots { display: flex; gap: 5px; align-items: center; opacity: 0; }
+.scene__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: scene-blink 1s ease-in-out infinite; }
+.scene__dots i:nth-child(2) { animation-delay: 0.15s; }
+.scene__dots i:nth-child(3) { animation-delay: 0.3s; }
+.scene__done { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem;
+  border-radius: 999px; background: var(--ok); color: #7BE0AE; font: 700 0.9375rem/1.3 var(--body); }
+.scene__done svg { width: 1rem; height: 1rem; stroke-width: 3; }
+.scene__pager { position: absolute; left: 1.75rem; bottom: 1.5rem; display: flex; gap: 6px; }
+.scene__pager i { width: 1.5rem; height: 4px; border-radius: 2px; background: var(--line); transition: background-color .3s; }
+.scene__pager i.is-on { background: var(--accent); }
+/* Проигрывание: шаги появляются по очереди (--d у каждого), у ответа сначала «печатает…», потом текст.
+   Без JS и при «уменьшить движение» видна вся сцена сразу. */
+.scene__script.is-playing .scene__step { animation: scene-in .45s ease-out var(--d) both; }
+.scene__script.is-playing .scene__dots { animation: scene-dots 1.1s linear var(--d) both; }
+.scene__script.is-playing .scene__txt { animation: scene-txt .3s ease-out calc(var(--d) + 1.1s) both; }
+@keyframes scene-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes scene-dots { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes scene-txt { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scene-bars { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+@keyframes scene-blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene__script.is-playing .scene__step, .scene__script.is-playing .scene__dots, .scene__script.is-playing .scene__txt,
+  .scene__bars i, .scene__dots i { animation: none; }
+}
+html.a11y-contrast .scene { background: #000; border: 2px solid #fff; }
+html.a11y-contrast .scene__done, html.a11y-contrast .scene__wave { background: #000; color: #fff; border: 2px solid #fff; }
+html.a11y-contrast .scene .bubble--user { color: #fff; }
+
 /* ---------------------------------------------------------------- режим высокого контраста */
 
 html.a11y-contrast {
@@ -395,7 +447,6 @@ html.a11y-contrast .bubble--user { color: #fff; border: 2px solid #fff; }
 html.a11y-contrast .chat .bubble--user { background: #fff; color: #000; }
 html.a11y-contrast .icon--problem, html.a11y-contrast .icon--ok { background: #fff; }
 html.a11y-contrast .icon--bare { border: 2px solid #fff; }
-html.a11y-contrast .badge-card { border: 2px solid #fff; }
 html.a11y-contrast .hero__moon { display: none; }
 html.a11y-contrast a:not(.btn) { text-decoration: underline; }
 html.a11y-contrast .nav a, html.a11y-contrast a.logo { text-decoration: none; }
@@ -463,7 +514,8 @@ html[lang="kk"] .header__cta { display: none; }
   .q__title { font-size: 1.0625rem; }
   .chip span { min-height: 2.75rem; padding: 0.5rem 0.875rem; }
   .section__head { margin-bottom: 2.5rem; }
-  .badge-card { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; }
+  .scene { min-height: 27rem; padding: 1.25rem 1.25rem 3rem; }
+  .scene__pager { left: 1.25rem; bottom: 1.25rem; }
   .hero__moon { width: 16rem; height: 16rem; }
   .card .tag { top: 1.25rem; right: 1.25rem; }
   .actions .btn { flex: 1 1 100%; }

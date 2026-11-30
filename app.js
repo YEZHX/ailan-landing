@@ -218,3 +218,47 @@
 
   if (flag() === "1") finished(true);
 })();
+
+/* Сцены «сказал — сделано»: карточка начинает играть, когда видна на экране, и каждые 9 с меняет человека.
+   При «уменьшить движение» — первая сцена целиком, без смены. */
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scene]"), function (scene) {
+    var scripts = scene.querySelectorAll(".scene__script");
+    var pager = scene.querySelectorAll(".scene__pager i");
+    var current = 0;
+
+    function show(k) {
+      Array.prototype.forEach.call(scripts, function (s, i) {
+        s.hidden = i !== k;
+        s.classList.remove("is-playing");
+        if (i === k) {
+          void s.offsetWidth;                         // перезапуск анимации у той же сцены
+          s.classList.add("is-playing");
+        }
+      });
+      Array.prototype.forEach.call(pager, function (d, i) { d.classList.toggle("is-on", i === k); });
+    }
+
+    function start() {
+      show(0);
+      if (scripts.length < 2) return;
+      window.setInterval(function () {
+        current = (current + 1) % scripts.length;
+        show(current);
+      }, 9000);
+    }
+
+    if (reduce) return;
+    if (!("IntersectionObserver" in window)) return start();
+    var seen = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        seen.disconnect();
+        start();
+      }
+    }, { threshold: 0.35 });
+    seen.observe(scene);
+  });
+})();
