@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Golos+Text:wght@400;500;600;700&display=swap">
 <!-- ?v=2: до 17.09 стили и иконки кешировались на неделю, номер версии заставляет браузер скачать их заново -->
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>
   // Настройки доступности и язык применяются до отрисовки, чтобы страница не мигала.
   try {
@@ -353,6 +353,143 @@
       <li data-i18n="cta.s3">Если Windows покажет предупреждение, нажмите «Подробнее» → «Выполнить в любом случае»: у пилотной версии пока нет цифровой подписи.</li>
     </ol>
     <p class="cta__note" data-i18n="cta.req">Нужно: Windows 10/11 64-бит, 8 ГБ памяти, 2 ГБ на диске, микрофон. Для сообщений и звонков — WhatsApp или Telegram для компьютера.</p>
+    <p class="cta__survey"><a href="#survey" data-i18n="cta.survey">Скачали или только присматриваетесь? Ответьте на анкету — это минута</a></p>
+  </div>
+</section>
+
+<!-- Анкета: ответы уходят в Google-форму команды (formResponse, mode no-cors), на сайте — своя вёрстка на трёх языках.
+     value у вариантов всегда русский: в таблице ответов один язык, на каком бы языке ни была страница. -->
+<section class="section section--white" id="survey" aria-labelledby="survey-title">
+  <div class="container survey">
+    <header class="section__head">
+      <p class="pill" data-i18n="survey.eyebrow">Анкета · 1 минута</p>
+      <h2 class="h2" id="survey-title" data-i18n="survey.title">Расскажите, кому нужен Ailan</h2>
+      <p class="lead" data-i18n="survey.lead">Мы небольшая команда из Казахстана. Ваши ответы подскажут, что делать в Ailan дальше. Без регистрации, имя не нужно.</p>
+    </header>
+
+    <form class="survey__form" id="survey-form" novalidate>
+      <fieldset class="q" data-entry="1467416504" data-required>
+        <legend class="q__title"><span class="q__num">1</span><span><span data-i18n="survey.q1">Кто вы?</span> <span class="q__hint" data-i18n="survey.req">обязательно</span></span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q1" value="Ищу помощника для родителей, бабушки или дедушки"><span data-i18n="survey.q1a">Ищу помощника для родителей, бабушки или дедушки</span></label>
+          <label class="chip"><input type="radio" name="q1" value="Хочу пользоваться сам(а)"><span data-i18n="survey.q1b">Хочу пользоваться сам(а)</span></label>
+          <label class="chip"><input type="radio" name="q1" value="Работаю с пожилыми или незрячими людьми"><span data-i18n="survey.q1c">Работаю с пожилыми или незрячими людьми</span></label>
+          <label class="chip"><input type="radio" name="q1" value="Представляю организацию"><span data-i18n="survey.q1d">Представляю организацию</span></label>
+          <label class="chip"><input type="radio" name="q1" value="Просто интересно"><span data-i18n="survey.q1e">Просто интересно</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="1035112661">
+        <legend class="q__title"><span class="q__num">2</span><span data-i18n="survey.q2">Сколько лет тому, кому нужен Ailan?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q2" value="до 45"><span data-i18n="survey.q2a">До 45</span></label>
+          <label class="chip"><input type="radio" name="q2" value="45–59"><span>45–59</span></label>
+          <label class="chip"><input type="radio" name="q2" value="60–69"><span>60–69</span></label>
+          <label class="chip"><input type="radio" name="q2" value="70–79"><span>70–79</span></label>
+          <label class="chip"><input type="radio" name="q2" value="80+"><span data-i18n="survey.q2e">80 и старше</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="1462061770">
+        <legend class="q__title"><span class="q__num">3</span><span><span data-i18n="survey.q3">Что мешает пользоваться компьютером?</span> <span class="q__hint" data-i18n="survey.many">можно несколько</span></span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="q3" value="Плохо видит"><span data-i18n="survey.q3a">Плохо видит</span></label>
+          <label class="chip"><input type="checkbox" name="q3" value="Не видит совсем"><span data-i18n="survey.q3b">Не видит совсем</span></label>
+          <label class="chip"><input type="checkbox" name="q3" value="Трудно печатать"><span data-i18n="survey.q3c">Трудно печатать</span></label>
+          <label class="chip"><input type="checkbox" name="q3" value="Путается в кнопках и меню"><span data-i18n="survey.q3d">Путается в кнопках и меню</span></label>
+          <label class="chip"><input type="checkbox" name="q3" value="Ничего — голосом просто удобнее"><span data-i18n="survey.q3e">Ничего — голосом просто удобнее</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="328754842">
+        <legend class="q__title"><span class="q__num">4</span><span><span data-i18n="survey.q4">Что важнее всего?</span> <span class="q__hint" data-i18n="survey.many">можно несколько</span></span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="q4" value="Писать и звонить близким"><span data-i18n="survey.q4a">Писать и звонить близким</span></label>
+          <label class="chip"><input type="checkbox" name="q4" value="Кнопка SOS"><span data-i18n="survey.q4b">Кнопка SOS</span></label>
+          <label class="chip"><input type="checkbox" name="q4" value="Напоминания о лекарствах"><span data-i18n="survey.q4c">Напоминания о лекарствах</span></label>
+          <label class="chip"><input type="checkbox" name="q4" value="Чтение вслух с экрана"><span data-i18n="survey.q4d">Чтение вслух с экрана</span></label>
+          <label class="chip"><input type="checkbox" name="q4" value="Найти файл, открыть программу"><span data-i18n="survey.q4e">Найти файл, открыть программу</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="1684058103">
+        <legend class="q__title"><span class="q__num">5</span><span data-i18n="survey.q5">На каком языке говорить с Ailan?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q5" value="казахский"><span data-i18n="survey.q5a">Қазақша</span></label>
+          <label class="chip"><input type="radio" name="q5" value="русский"><span data-i18n="survey.q5b">По-русски</span></label>
+          <label class="chip"><input type="radio" name="q5" value="оба"><span data-i18n="survey.q5c">На обоих</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="77294950" data-required>
+        <legend class="q__title"><span class="q__num">6</span><span><span data-i18n="survey.q6">Откуда вы узнали об Ailan?</span> <span class="q__hint" data-i18n="survey.req">обязательно</span></span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q6" value="Instagram"><span>Instagram</span></label>
+          <label class="chip"><input type="radio" name="q6" value="TikTok"><span>TikTok</span></label>
+          <label class="chip"><input type="radio" name="q6" value="Telegram"><span>Telegram</span></label>
+          <label class="chip"><input type="radio" name="q6" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="chip"><input type="radio" name="q6" value="От друзей или родных"><span data-i18n="survey.q6a">От друзей или родных</span></label>
+          <label class="chip"><input type="radio" name="q6" value="Поиск в интернете"><span data-i18n="survey.q6b">Поиск в интернете</span></label>
+          <label class="chip"><input type="radio" name="q6" value="КБТУ или мероприятие"><span data-i18n="survey.q6c">КБТУ или мероприятие</span></label>
+          <label class="chip"><input type="radio" name="q6" value="Другое"><span data-i18n="survey.q6d">Другое</span></label>
+        </div>
+        <label class="field" id="q6-other" hidden><span data-i18n="survey.q6other">Где именно?</span><input type="text" name="q6other" maxlength="200" autocomplete="off"></label>
+      </fieldset>
+
+      <fieldset class="q" data-entry="999446662">
+        <legend class="q__title"><span class="q__num">7</span><span data-i18n="survey.q7">Где вы живёте?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q7" value="Алматы"><span data-i18n="survey.q7a">Алматы</span></label>
+          <label class="chip"><input type="radio" name="q7" value="Астана"><span data-i18n="survey.q7b">Астана</span></label>
+          <label class="chip"><input type="radio" name="q7" value="Шымкент"><span data-i18n="survey.q7c">Шымкент</span></label>
+          <label class="chip"><input type="radio" name="q7" value="Другой город Казахстана"><span data-i18n="survey.q7d">Другой город Казахстана</span></label>
+          <label class="chip"><input type="radio" name="q7" value="Село или посёлок"><span data-i18n="survey.q7e">Село или посёлок</span></label>
+          <label class="chip"><input type="radio" name="q7" value="Не в Казахстане"><span data-i18n="survey.q7f">Не в Казахстане</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="681707330">
+        <legend class="q__title"><span class="q__num">8</span><span data-i18n="survey.q8">Сколько вы готовы платить за Ailan в месяц?</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="q8" value="только бесплатно"><span data-i18n="survey.q8a">Только бесплатно</span></label>
+          <label class="chip"><input type="radio" name="q8" value="до 1 000 ₸"><span data-i18n="survey.q8b">До 1 000 ₸</span></label>
+          <label class="chip"><input type="radio" name="q8" value="1 000–3 000 ₸"><span data-i18n="survey.q8c">1 000–3 000 ₸</span></label>
+          <label class="chip"><input type="radio" name="q8" value="3 000–5 000 ₸"><span data-i18n="survey.q8d">3 000–5 000 ₸</span></label>
+          <label class="chip"><input type="radio" name="q8" value="больше 5 000 ₸"><span data-i18n="survey.q8e">Больше 5 000 ₸</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-entry="99542754">
+        <legend class="q__title"><span class="q__num">9</span><span><span data-i18n="survey.q9">Что ещё должен уметь Ailan?</span> <span class="q__hint" data-i18n="survey.opt">необязательно</span></span></legend>
+        <textarea name="q9" rows="3" maxlength="1500" title="Что ещё должен уметь Ailan?" data-i18n-title="survey.q9"></textarea>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend class="q__title"><span class="q__num">10</span><span data-i18n="survey.q10">Хотите попробовать Ailan в пилоте с нашей помощью?</span></legend>
+        <label class="field"><span class="q__hint" data-i18n="survey.q10hint">Оставьте телефон, WhatsApp или e-mail — напишем один раз. Необязательно.</span><input type="text" name="contact" maxlength="200" autocomplete="off" inputmode="email"></label>
+        <label class="consent"><input type="checkbox" name="consent"><span data-i18n="survey.consent">Согласен(на), чтобы команда Ailan связалась со мной по этому контакту</span></label>
+      </fieldset>
+
+      <!-- ловушка для ботов: человек это поле не видит -->
+      <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+
+      <div class="survey__foot">
+        <div class="survey__msgs" role="status" aria-live="polite">
+          <p class="survey__msg" data-msg="required" hidden data-i18n="survey.err.required">Ответьте, пожалуйста, на вопросы 1 и 6.</p>
+          <p class="survey__msg" data-msg="consent" hidden data-i18n="survey.err.consent">Отметьте согласие на связь или очистите поле контакта.</p>
+          <p class="survey__msg" data-msg="network" hidden data-i18n="survey.err.network">Не получилось отправить. Проверьте интернет и попробуйте ещё раз.</p>
+          <p class="survey__msg survey__msg--ok" data-msg="sending" hidden data-i18n="survey.sending">Отправляем…</p>
+        </div>
+        <button type="submit" class="btn btn--primary" data-i18n="survey.send">Отправить ответы</button>
+        <p class="cta__note" data-i18n="survey.privacy">Ответы хранятся в таблице команды Ailan в Google и не передаются третьим лицам.</p>
+      </div>
+    </form>
+
+    <div class="survey__done" id="survey-done" tabindex="-1" hidden>
+      <h3 class="h3" data-i18n="survey.done.title">Спасибо! Ответы получены.</h3>
+      <p data-i18n="survey.done.text">Это правда помогает. Если Ailan уже стоит у вас или у родителей — расскажите о нём тем, кому он тоже может пригодиться.</p>
+      <button type="button" class="btn btn--ghost btn--sm" id="survey-again" data-i18n="survey.again">Ответить ещё раз</button>
+    </div>
   </div>
 </section>
 
@@ -370,7 +507,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=5"></script>
-<script src="app.js?v=2"></script>
+<script src="i18n.js?v=6"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

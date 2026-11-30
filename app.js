@@ -105,3 +105,112 @@
 
   setLang(initialLang());
 })();
+
+/* Анкета: свои кнопки на трёх языках, ответы — в Google-форму команды. Ответ формы непрозрачный (no-cors),
+   поэтому «отправлено» = запрос ушёл без сетевой ошибки. Контакт уходит только с отмеченным согласием. */
+(function () {
+  "use strict";
+
+  var form = document.getElementById("survey-form");
+  if (!form) return;
+  var URL_ = "https://docs.google.com/forms/d/e/1FAIpQLSd-sdmt8T6E2hCESi-fS8pDYK5tGCSyXEqsb0CZs5_23b5sHA/formResponse";
+  var CONTACT = "entry.686004723";
+  var SERVICE = "entry.2143185562";
+  var done = document.getElementById("survey-done");
+  var other = document.getElementById("q6-other");
+  var send = form.querySelector("button[type=submit]");
+
+  function flag(value) {
+    try {
+      if (value === undefined) return localStorage.getItem("ailan.survey");
+      localStorage.setItem("ailan.survey", value);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function show(name) {
+    Array.prototype.forEach.call(form.querySelectorAll("[data-msg]"), function (p) {
+      p.hidden = p.getAttribute("data-msg") !== name;
+    });
+  }
+
+  function finished(on) {
+    form.hidden = on;
+    done.hidden = !on;
+  }
+
+  function syncOther() {
+    var picked = form.querySelector("input[name=q6]:checked");
+    other.hidden = !(picked && picked.value === "Другое");
+  }
+
+  function source() {
+    var params = new URLSearchParams(window.location.search);
+    var parts = [document.documentElement.lang];
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      if (params.get(k)) parts.push(k + "=" + params.get(k));
+    });
+    try {
+      var ref = document.referrer && new URL(document.referrer).hostname;
+      if (ref && ref !== window.location.hostname) parts.push("ref=" + ref);
+    } catch (e) { /* пустой или странный referrer — без него */ }
+    return parts.join(" | ");
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "q6") syncOther();
+    var fs = e.target.closest("fieldset");
+    if (fs) fs.removeAttribute("aria-invalid");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.elements.website.value) return;          // заполнил бот
+    var data = new URLSearchParams();
+    var missing = [];
+    Array.prototype.forEach.call(form.querySelectorAll("fieldset[data-entry]"), function (fs) {
+      var values = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (i) { return i.value; });
+      var text = fs.querySelector("textarea");
+      if (text) values = text.value.trim() ? [text.value.trim()] : [];
+      var where = fs.querySelector("input[name=q6other]");
+      if (where && where.value.trim() && values[0] === "Другое") values = ["Другое: " + where.value.trim()];
+      if (fs.hasAttribute("data-required") && !values.length) missing.push(fs);
+      if (values.length) data.append("entry." + fs.getAttribute("data-entry"), values.join("; "));
+    });
+    if (missing.length) {
+      missing.forEach(function (fs) { fs.setAttribute("aria-invalid", "true"); });
+      show("required");
+      missing[0].querySelector("input").focus();
+      return;
+    }
+    var contact = form.elements.contact.value.trim();
+    if (contact && !form.elements.consent.checked) {
+      show("consent");
+      form.elements.consent.focus();
+      return;
+    }
+    if (contact) data.append(CONTACT, contact);
+    data.append(SERVICE, source());
+    show("sending");
+    send.disabled = true;
+    fetch(URL_, { method: "POST", mode: "no-cors", body: data })
+      .then(function () {
+        flag("1");
+        show(null);
+        finished(true);
+        done.focus();
+      })
+      .catch(function () { show("network"); })
+      .then(function () { send.disabled = false; });
+  });
+
+  document.getElementById("survey-again").addEventListener("click", function () {
+    form.reset();
+    syncOther();
+    finished(false);
+    form.querySelector("input").focus();
+  });
+
+  if (flag() === "1") finished(true);
+})();
