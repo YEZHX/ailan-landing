@@ -202,7 +202,7 @@ ul, ol { padding: 0; list-style: none; }
 .hero__visual { position: relative; display: flex; justify-content: center; align-items: center; min-width: 0; }
 .hero__moon {
   position: absolute; top: 50%; left: 50%; width: 30rem; height: 30rem;
-  transform: translate(-30%, -58%); color: var(--accent); opacity: 0.9;
+  transform: translate(-30%, -64%) rotate(118deg); color: var(--accent); opacity: 0.9;
   filter: drop-shadow(0 0 60px rgba(242, 179, 46, 0.35));
 }
 .shot { position: relative; margin: 0; display: grid; gap: 0.875rem; }

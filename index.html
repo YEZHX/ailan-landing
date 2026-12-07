@@ -6,12 +6,12 @@
 <title data-i18n="meta.title">Ailan — голосовой помощник, который всегда рядом</title>
 <meta name="description" data-i18n-content="meta.description" content="Голосовой ИИ-помощник для компьютера на казахском и русском. Пожилые, незрячие и слабовидящие люди говорят задачу своими словами — Ailan сам нажимает кнопки.">
 <meta name="theme-color" content="#0A1120">
-<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
 <!-- ?v=2: до 17.09 стили и иконки кешировались на неделю, номер версии заставляет браузер скачать их заново -->
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>
   // Настройки доступности и язык применяются до отрисовки, чтобы страница не мигала.
   try {
@@ -24,7 +24,7 @@
 <body>
 <!-- Логотип Ailan — полумесяц («Ай» — луна). Контур снят с логотипа: вырез смещён вправо
      на 0,241 радиуса и чуть вверх, радиус выреза 0,751 внешнего. -->
-<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="crescent" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M2 50a48 48 0 1 0 96 0a48 48 0 1 0-96 0ZM25.52 49.38a36.05 36.05 0 1 0 72.1 0a36.05 36.05 0 1 0-72.1 0Z"/></symbol><symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M1 11h2M21 11h2"/><path d="M8 7c0-1.2 1-1.3 1-2.5M12 7c0-1.2 1-1.3 1-2.5M16 7c0-1.2 1-1.3 1-2.5"/></symbol><symbol id="i-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M10.4 7.6h.01M13.6 7.6h.01"/><path d="M10.6 9.8a2 2 0 0 0 2.8 0"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></symbol><symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="3.6"/><circle cx="18" cy="15" r="3.6"/><path d="M9.6 15a2.4 2.4 0 0 1 4.8 0"/><path d="M2.6 13.5 5 6h2M21.4 13.5 19 6h-2"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.4 8.6 2 12 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol></svg>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="crescent" viewBox="0 0 100 100"><path fill="currentColor" d="M69.883 7.21A46 46 0 1 0 69.883 92.79A3 3 0 0 0 68.761 86.999A37 37 0 1 1 68.761 13.001A3 3 0 0 0 69.883 7.21ZM47 43v14a5 5 0 0 0 10 0v-14a5 5 0 0 0 -10 0ZM63.5 31v38a5 5 0 0 0 10 0v-38a5 5 0 0 0 -10 0ZM80 43v14a5 5 0 0 0 10 0v-14a5 5 0 0 0 -10 0Z"/></symbol><symbol id="moon" viewBox="0 0 100 100"><path fill="currentColor" d="M69.883 7.21A46 46 0 1 0 69.883 92.79A3 3 0 0 0 68.761 86.999A37 37 0 1 1 68.761 13.001A3 3 0 0 0 69.883 7.21Z"/></symbol><symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M1 11h2M21 11h2"/><path d="M8 7c0-1.2 1-1.3 1-2.5M12 7c0-1.2 1-1.3 1-2.5M16 7c0-1.2 1-1.3 1-2.5"/></symbol><symbol id="i-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.5"/><path d="M10.4 7.6h.01M13.6 7.6h.01"/><path d="M10.6 9.8a2 2 0 0 0 2.8 0"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></symbol><symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="15" r="3.6"/><circle cx="18" cy="15" r="3.6"/><path d="M9.6 15a2.4 2.4 0 0 1 4.8 0"/><path d="M2.6 13.5 5 6h2M21.4 13.5 19 6h-2"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.4 8.6 2 12 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol></svg>
 <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
 
 <header class="header" id="top">
@@ -76,7 +76,7 @@
       </div>
     </div>
     <div class="hero__visual">
-      <svg class="hero__moon" aria-hidden="true"><use href="#crescent"/></svg>
+      <svg class="hero__moon" aria-hidden="true"><use href="#moon"/></svg>
       <figure class="shot shot--hero">
         <img src="assets/img/app-home-ru.jpg" data-i18n-src="hero.shot" width="1218" height="719" data-i18n-alt="hero.shot.alt" alt="Главный экран Ailan: «Готов слушать», быстрые кнопки, близкие и последние дела">
       </figure>
@@ -121,7 +121,7 @@
   <div class="container split">
     <div class="split__media">
       <div class="scene" data-scene>
-        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <svg class="scene__moon" aria-hidden="true"><use href="#moon"/></svg>
         <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
         <div class="scene__script">
           <div class="scene__who"><span class="scene__avatar" style="--c:#F6A6B8"><svg aria-hidden="true"><use href="#i-pot"/></svg></span><div><p class="scene__name" data-i18n="scene.a1.who">Мадина, 36</p><p class="scene__ctx" data-i18n="scene.a1.ctx">Готовит ужин — руки в тесте</p></div></div>
@@ -267,7 +267,7 @@
     </div>
     <div class="split__media">
       <div class="scene" data-scene>
-        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <svg class="scene__moon" aria-hidden="true"><use href="#moon"/></svg>
         <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
         <div class="scene__script">
           <div class="scene__who"><span class="scene__avatar" style="--c:#FFC94D"><svg aria-hidden="true"><use href="#i-glasses"/></svg></span><div><p class="scene__name" data-i18n="scene.b1.who">Марат-ата, 74</p><p class="scene__ctx" data-i18n="scene.b1.ctx">Плохо видит мелкий текст</p></div></div>
@@ -319,7 +319,7 @@
   <div class="container split">
     <div class="split__media">
       <div class="scene" data-scene>
-        <svg class="scene__moon" aria-hidden="true"><use href="#crescent"/></svg>
+        <svg class="scene__moon" aria-hidden="true"><use href="#moon"/></svg>
         <div class="scene__bar"><svg class="scene__logo" aria-hidden="true"><use href="#crescent"/></svg>Ailan<span class="scene__wave"><span class="scene__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-i18n="scene.listen">Слушаю</span></span></div>
         <div class="scene__script">
           <div class="scene__who"><span class="scene__avatar" style="--c:#8FE3B5"><svg aria-hidden="true"><use href="#i-book"/></svg></span><div><p class="scene__name" data-i18n="scene.c1.who">Алихан, 9</p><p class="scene__ctx" data-i18n="scene.c1.ctx">Делает уроки</p></div></div>
@@ -435,7 +435,7 @@
       <a class="btn btn--primary" href="https://github.com/YEZHX/ailan-landing/releases/latest/download/Ailan-Windows.zip" download><img src="assets/icons/download.svg?v=3" alt="" width="16" height="16"><span data-i18n="cta.download">Скачать для Windows</span></a>
       <a class="btn btn--ghost" href="#how"><span data-i18n="cta.btn1">Как это работает</span></a>
     </div>
-    <p class="cta__note" data-i18n="cta.size">ZIP-архив, 1,8 ГБ · версия от 30 ноября 2026</p>
+    <p class="cta__note" data-i18n="cta.size">ZIP-архив, 1,8 ГБ · версия от 7 декабря 2026</p>
     <ol class="cta__steps">
       <li data-i18n="cta.s1">Распакуйте архив: правая кнопка мыши → «Извлечь всё».</li>
       <li data-i18n="cta.s2">В распакованной папке дважды щёлкните install.cmd — Ailan появится в «Пуске» и на рабочем столе.</li>
@@ -597,7 +597,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script src="app.js?v=5"></script>
 </body>
 </html>
