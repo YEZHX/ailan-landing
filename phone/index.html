@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ailan</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ailan">
+<meta name="theme-color" content="#0A1120">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Onest; src: url(font.ttf); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #0A1120; --panel: #131E33; --panel-2: #1B2843; --line: #26344F; --ink: #F3EFE6; --muted: #B3BDD0;
+  --gold: #F2B32E; --gold-hi: #FFC94D; --gold-ink: #1A1405; --bad: #E5484D; --ok: #46C98B; --ice: #8FD0FF;
+  --pad: max(16px, env(safe-area-inset-left));
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); }
+body { font: 500 19px/1.4 Onest, -apple-system, system-ui, sans-serif; color: var(--ink); color-scheme: dark; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+svg { display: block; }
+.app { height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(90% 40% at 50% 100%, #16233F 0, transparent 100%); }
+
+header { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 24px; margin-right: auto; }
+.lang { display: flex; background: var(--panel); border-radius: 14px; padding: 4px; }
+.lang button { min-width: 48px; height: 40px; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 17px; }
+.lang button[aria-pressed=true] { background: var(--panel-2); color: var(--ink); }
+.sos { height: 48px; padding: 0 18px; border-radius: 14px; background: var(--bad); color: #fff; font-weight: 800; }
+
+main { flex: 1; overflow-y: auto; padding: 6px var(--pad) 16px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.hi h1 { font-size: 32px; line-height: 1.15; font-weight: 800; margin: 12px 0 18px; text-wrap: balance; }
+.try { display: grid; gap: 10px; }
+.try button { text-align: left; background: var(--panel); border-radius: 18px; padding: 17px 18px; min-height: 60px; font-weight: 600; }
+.row-title { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 10px; font-weight: 700; color: var(--muted); }
+.link { background: none; color: var(--gold); font-weight: 700; min-height: 44px; padding: 0 4px; }
+.faces { display: flex; gap: 10px; flex-wrap: wrap; }
+.faces button { background: var(--panel-2); border-radius: 16px; padding: 12px 18px; min-height: 52px; font-weight: 700; }
+
+.me, .it { max-width: 88%; padding: 13px 17px; border-radius: 20px; margin: 10px 0; overflow-wrap: anywhere; }
+.me { margin-left: auto; background: var(--panel-2); border-bottom-right-radius: 6px; width: fit-content; }
+.it { background: none; padding: 6px 2px; font-size: 23px; line-height: 1.35; font-weight: 600; max-width: 100%; }
+.card { background: var(--panel); border-radius: 22px; padding: 18px; margin: 12px 0; }
+.card .to { color: var(--muted); font-weight: 600; }
+.card .msg { font-size: 23px; font-weight: 600; margin: 6px 0 16px; overflow-wrap: anywhere; }
+.big { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; border-radius: 18px; padding: 10px 18px;
+  background: var(--gold); color: var(--gold-ink); font-weight: 800; font-size: 21px; text-decoration: none; text-align: center; margin-top: 10px; }
+.big.second { background: var(--panel-2); color: var(--ink); }
+.big.red { background: var(--bad); color: #fff; }
+.steps { display: flex; gap: 6px; margin-bottom: 12px; }
+.steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.steps i.on { background: var(--gold); }
+.two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+
+.shot { position: relative; border-radius: 22px; overflow: hidden; margin: 12px auto; width: fit-content; max-width: 100%; background: var(--panel); }
+.shot img { display: block; max-width: 100%; max-height: 62dvh; }
+.ring { position: absolute; border: 4px solid var(--gold); border-radius: 14px; box-shadow: 0 0 0 2000px rgba(10, 17, 32, .62); }
+.ring::after { content: ""; position: absolute; inset: -4px; border-radius: 14px; border: 4px solid var(--gold); animation: ping 1.6s ease-out infinite; }
+.ring svg { position: absolute; width: 44px; height: 44px; left: 50%; margin-left: -22px; bottom: calc(100% + 8px); }
+.ring.low svg { bottom: auto; top: calc(100% + 8px); }
+@keyframes ping { to { transform: scale(1.18, 1.6); opacity: 0; } }
+
+footer { padding: 8px var(--pad) calc(env(safe-area-inset-bottom) + 12px); }
+.status { text-align: center; min-height: 28px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.dock { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.side em { min-height: 2.4em; font-style: normal; }
+.side { display: grid; justify-items: center; gap: 4px; background: none; font-size: 16px; line-height: 1.2; font-weight: 700; color: var(--ink); min-height: 76px; align-content: center; padding: 0; }
+.side span { width: 52px; height: 52px; border-radius: 17px; background: var(--panel-2); display: grid; place-items: center; }
+.moon { width: 108px; height: 108px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; position: relative; color: var(--gold-ink); }
+.moon:active { background: var(--gold-hi); }
+.moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--gold); transform: scale(calc(1 + var(--lv, 0) * .5)); opacity: 0; }
+.listen .moon::before { opacity: .7; }
+.think .moon svg { animation: rock 1.4s ease-in-out infinite alternate; }
+@keyframes rock { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+.type { display: flex; gap: 8px; margin-bottom: 10px; }
+.type input { flex: 1; min-width: 0; height: 56px; border-radius: 16px; border: 2px solid var(--line); background: #0D1628; padding: 0 16px; font-size: 19px; }
+.type button { width: 64px; border-radius: 16px; background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; }
+
+dialog { border: 0; padding: 0; margin: auto 0 0; width: 100%; max-width: 100%; max-height: 92dvh; overflow-y: auto; background: var(--panel); color: var(--ink); border-radius: 26px 26px 0 0; }
+dialog::backdrop { background: rgba(5, 9, 18, .72); }
+.sheet { padding: 22px var(--pad) calc(env(safe-area-inset-bottom) + 20px); }
+.sheet h2 { margin: 0 0 14px; font-size: 25px; }
+.sheet label { display: block; font-weight: 700; margin-top: 14px; }
+.sheet input, .sheet select { width: 100%; height: 58px; margin-top: 6px; border-radius: 16px; border: 2px solid var(--line); background: #0D1628; padding: 0 16px; font-size: 19px; -webkit-appearance: none; appearance: none; }
+.sheet ol { padding-left: 1.3em; margin: 18px 0 14px; } .sheet li { margin: 10px 0; } .addr { overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; color: #8FD0FF; font-weight: 600; }
+.over { width: 100%; text-align: left; margin-top: 18px; }
+.err { color: #FF9A98; font-weight: 700; min-height: 27px; margin: 10px 0 0; }
+.person { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.person b { display: block; } .person div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .person small { color: var(--muted); font-size: 17px; }
+.person button { background: none; color: #FF9A98; font-weight: 700; min-height: 48px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+.demo-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: rgba(242,179,46,.14); color: var(--gold); font-size: 16px; line-height: 1.4; }
+.over { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crescent" viewBox="0 0 100 100"><path fill="currentColor" d="M69.883 7.21A46 46 0 1 0 69.883 92.79A3 3 0 0 0 68.761 86.999A37 37 0 1 1 68.761 13.001A3 3 0 0 0 69.883 7.21ZM47 43v14a5 5 0 0 0 10 0v-14a5 5 0 0 0 -10 0ZM63.5 31v38a5 5 0 0 0 10 0v-38a5 5 0 0 0 -10 0ZM80 43v14a5 5 0 0 0 10 0v-14a5 5 0 0 0 -10 0Z"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header>
+    <div class="brand"><svg width="28" height="28" style="color:var(--gold)" aria-hidden="true"><use href="#crescent"/></svg>Ailan</div>
+    <div class="lang" role="group" aria-label="Язык / Тіл">
+      <button data-lang="kk" aria-label="Қазақша">Қаз</button><button data-lang="ru" aria-label="Русский">Рус</button>
+    </div>
+    <button class="sos" id="sos">SOS</button>
+  </header>
+  <main id="main" aria-live="polite"></main>
+  <footer>
+    <div class="status" id="status" role="status"></div>
+    <form class="type" id="type" hidden><input id="text" enterkeyhint="send" autocomplete="off"><button id="send">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+    <div class="dock">
+      <button class="side" id="show"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span><em data-t="show"></em></button>
+      <button class="moon" id="moon"><svg width="58" height="58" aria-hidden="true"><use href="#crescent"/></svg></button>
+      <button class="side" id="keys"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></span><em data-t="write"></em></button>
+    </div>
+  </footer>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<audio id="audio" playsinline></audio>
+
+<dialog id="people"><div class="sheet">
+  <h2 data-t="people"></h2>
+  <div id="plist"></div>
+  <form id="padd" novalidate>
+    <label><span data-t="who"></span><select id="prel"></select></label>
+    <label><span data-t="name"></span><input id="pname" autocomplete="off" maxlength="40"></label>
+    <label><span data-t="phone"></span><input id="pphone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 701 123 45 67"></label>
+    <p class="err" id="perr" role="alert"></p>
+    <button class="big" data-t="add"></button>
+  </form>
+  <button class="big second" id="pclose" data-t="close"></button>
+</div></dialog>
+
+<dialog id="over"><div class="sheet">
+  <h2 data-t="over"></h2>
+  <p class="addr" id="oaddr"></p>
+  <button class="big" id="ocopy" data-t="copy"></button>
+  <ol id="osteps"></ol>
+  <button class="big second" id="oclose" data-t="close"></button>
+</div></dialog>
+
+<script>
+'use strict';
+const T = {
+  ru: { show: 'Показать экран', write: 'Написать', ready: 'Нажмите на луну и говорите', listen: 'Слушаю. Нажмите, когда закончите', think: 'Думаю…', hear: 'Разбираю слова…',
+    look: 'Смотрю на экран. Что вы хотите сделать?', hello: 'Здравствуйте! Чем помочь?', people: 'Близкие', addp: 'Добавить', who: 'Кто это', name: 'Имя', phone: 'Телефон',
+    add: 'Добавить близкого', close: 'Закрыть', del: 'Убрать', to: 'Кому', wa: 'Открыть WhatsApp', call: 'Позвонить', c112: 'Позвонить 112', next: 'Дальше', back: 'Назад', open: 'Открыть',
+    nomic: 'Микрофон не разрешён. Разрешите его в Safari или нажмите «Написать».', net: 'Ноутбук не отвечает. Проверьте, что он включён и в той же сети Wi-Fi.', load: 'Ailan просыпается, подождите полминуты…',
+    ephone: 'Впишите номер целиком, например +7 701 123 45 67.', ename: 'Впишите имя.', pick: 'Выбрать снимок', how: 'Как сделать снимок экрана', sosmsg: 'Мне нужна помощь. Позвоните мне, пожалуйста.', writeTo: 'Написать', shotq: 'Ваш вопрос',
+    moon: 'Говорить', stop: 'Закончить', ph: 'Напишите вопрос',
+    over: 'Подсказка поверх программ', copy: 'Скопировать адрес', copied: 'Скопировано',
+    overs: ['Откройте «Быстрые команды» и создайте команду.', 'Действие «Сделать снимок экрана».', 'Действие «Получить содержимое URL»: вставьте адрес. Метод POST, тело запроса «Файл», файл «Снимок экрана».',
+      'Действие «Продиктовать текст».', 'Ещё раз «Получить содержимое URL»: тот же адрес. Метод POST, тело запроса JSON, текстовое поле q со значением «Продиктованный текст».', 'Действие «Показать в Быстром просмотре».'],
+    tries: ['Напиши дочке, что я дома', 'Как отправить фото в WhatsApp?', 'Сделай буквы крупнее', 'Что написано в этом письме?'] },
+  kk: { show: 'Экранды көрсету', write: 'Жазу', ready: 'Айды басып, сөйлеңіз', listen: 'Тыңдап тұрмын. Біткенде басыңыз', think: 'Ойланып жатырмын…', hear: 'Сөздерді түсініп жатырмын…',
+    look: 'Экранға қарап тұрмын. Не істегіңіз келеді?', hello: 'Сәлеметсіз бе! Қалай көмектесейін?', people: 'Жақындарым', addp: 'Қосу', who: 'Бұл кім', name: 'Аты', phone: 'Телефон',
+    add: 'Жақынды қосу', close: 'Жабу', del: 'Алып тастау', to: 'Кімге', wa: 'WhatsApp ашу', call: 'Қоңырау шалу', c112: '112-ге қоңырау шалу', next: 'Келесі', back: 'Артқа', open: 'Ашу',
+    nomic: 'Микрофонға рұқсат жоқ. Safari-де рұқсат беріңіз немесе «Жазу» батырмасын басыңыз.', net: 'Ноутбук жауап бермейді. Ол қосулы әрі сол Wi-Fi желісінде екенін тексеріңіз.', load: 'Ailan оянып жатыр, жарты минут күтіңіз…',
+    ephone: 'Нөмірді толық жазыңыз, мысалы +7 701 123 45 67.', ename: 'Атын жазыңыз.', pick: 'Суретті таңдау', how: 'Экран суретін қалай түсіремін', sosmsg: 'Маған көмек керек. Маған қоңырау шалыңызшы.', writeTo: 'Жазу', shotq: 'Сұрағыңыз',
+    moon: 'Сөйлеу', stop: 'Аяқтау', ph: 'Сұрағыңызды жазыңыз',
+    over: 'Бағдарлама үстінен көмек', copy: 'Мекенжайды көшіру', copied: 'Көшірілді',
+    overs: ['«Быстрые команды» бағдарламасын ашып, жаңа команда жасаңыз.', '«Сделать снимок экрана» әрекеті.', '«Получить содержимое URL» әрекеті: мекенжайды қойыңыз. Метод POST, тело запроса «Файл», файл «Снимок экрана».',
+      '«Продиктовать текст» әрекеті.', 'Тағы да «Получить содержимое URL»: сол мекенжай. Метод POST, тело запроса JSON, q өрісіне «Продиктованный текст».', '«Показать в Быстром просмотре» әрекеті.'],
+    tries: ['Қызыма үйдемін деп жаз', 'WhatsApp-пен суретті қалай жіберемін?', 'Әріптерді үлкейту керек', 'Мына хатта не жазылған?'] },
+};
+const REL = { 'дочь': 'қызым', 'сын': 'ұлым', 'внук': 'немерем', 'внучка': 'немерем (қыз)', 'мама': 'анам', 'папа': 'әкем', 'жена': 'әйелім', 'муж': 'күйеуім', 'сестра': 'әпкем', 'брат': 'ағам', 'бабушка': 'әжем', 'дедушка': 'атам' };
+const $ = (s) => document.querySelector(s);
+const KEY = new URLSearchParams(location.search).get('k') || '';
+const MUTE = !!'1';                                     // ноутбук запущен без звука: ответы текстом
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* частный режим: живёт до закрытия */ } };
+let lang = load('ailanDemo.lang', 'ru'), people = load('ailanDemo.people', [{"id": "d1", "relation": "дочь", "name": "Мадина", "phone": "+77010000001", "demo": true}, {"id": "d2", "relation": "сын", "name": "Арман", "phone": "+77010000002", "demo": true}]), state = {}, shot = null, shotUrl = null, talk = [], run = 0;
+const t = (k) => T[lang][k];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const digits = (p) => { let d = p.replace(/\D/g, ''); if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1); if (d.length === 10) d = '7' + d; return d; };
+const label = (p) => p.name + ', ' + (lang === 'kk' ? REL[p.relation] : p.relation);
+
+function api(path, body, raw) { return demoApi(path, body, raw); }
+
+/* ---------- голос Ailan: фразы по очереди в одном <audio>, разблокированном первым нажатием ---------- */
+const audio = $('#audio');
+const SILENCE = (() => {                                       // 0,1 с тишины: первое нажатие разрешает iPhone играть звук дальше
+  const n = 800, v = new DataView(new ArrayBuffer(44 + n * 2)), s = (o, x) => [...x].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+})();
+let unlocked = false, chain = Promise.resolve();
+function unlock() { if (unlocked || MUTE) return; unlocked = true; audio.src = SILENCE; audio.play().catch(() => { unlocked = false; }); }
+function hush() { run++; audio.pause(); chain = Promise.resolve(); }
+function speak(text) {
+  if (MUTE) return chain;
+  const mine = run, wav = api('/api/say', text, true).then((r) => r.blob());
+  wav.catch(() => {});
+  chain = chain.then(async () => {
+    if (mine !== run) return;
+    const url = URL.createObjectURL(await wav);
+    if (mine !== run) return;
+    await new Promise((done) => {
+      audio.onended = audio.onerror = audio.onpause = done;
+      audio.src = url;
+      audio.play().catch(done);
+    });
+    URL.revokeObjectURL(url);
+  }).catch(() => {});
+  return chain;
+}
+
+/* ---------- микрофон: PCM 16 кГц на ноутбук, конец фразы — по тишине или нажатию ---------- */
+let rec = null;
+async function listen() {
+  hush();
+  if (!navigator.mediaDevices?.getUserMedia) { status('nomic'); typing(true); return; }
+  mode('listen');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
+  catch { mode(''); status('nomic'); return; }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  await ctx.resume();
+  const src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1);
+  const r = rec = { chunks: [], rate: ctx.sampleRate, spoke: false, quiet: 0, floor: 0.01, time: 0, stopped: false };
+  r.stop = () => {
+    if (r.stopped) return; r.stopped = true; rec = null;
+    node.disconnect(); src.disconnect(); stream.getTracks().forEach((x) => x.stop()); ctx.close();
+    heard(r);
+  };
+  node.onaudioprocess = (e) => {
+    if (r.stopped) return;
+    const d = e.inputBuffer.getChannelData(0), sec = d.length / r.rate;
+    let sum = 0; for (const v of d) sum += v * v;
+    const level = Math.sqrt(sum / d.length);
+    r.chunks.push(new Float32Array(d)); r.time += sec;
+    if (r.time < 0.4) r.floor = Math.max(0.004, Math.min(r.floor, level * 1.5 + 0.002));
+    const loud = level > Math.max(0.012, r.floor * 2.2);
+    if (loud) { r.spoke = true; r.quiet = 0; } else r.quiet += sec;
+    $('#moon').style.setProperty('--lv', Math.min(1, level * 9).toFixed(2));
+    if ((r.spoke && r.quiet > 1.5) || r.time > 25 || (!r.spoke && r.time > 8)) r.stop();
+  };
+  src.connect(node); node.connect(ctx.destination);
+}
+async function heard(r) {
+  mode('think'); status('hear');
+  const all = new Float32Array(r.chunks.reduce((n, c) => n + c.length, 0));
+  let o = 0; for (const c of r.chunks) { all.set(c, o); o += c.length; }
+  const k = r.rate / 16000, out = new Int16Array(Math.floor(all.length / k));
+  for (let i = 0; i < out.length; i++) {                       // среднее по окну — простой фильтр перед понижением частоты
+    const a = Math.floor(i * k), b = Math.min(all.length, Math.floor((i + 1) * k)); let s = 0;
+    for (let j = a; j < b; j++) s += all[j];
+    out[i] = Math.max(-1, Math.min(1, s / Math.max(1, b - a))) * 32767;
+  }
+  try { const { text } = await api('/api/hear', out.buffer); await ask(text); } catch { fail(); }
+}
+
+/* ---------- один ход разговора ---------- */
+async function ask(text, quiet) {
+  if (!text) { mode(''); it(lang === 'kk' ? 'Естімей қалдым. Қайталап айтыңызшы.' : 'Не расслышал. Повторите, пожалуйста.', true); return; }
+  if (!quiet) bubble(text);
+  mode('think'); status('think');
+  let again = false, answer = '', buf = '';
+  try {
+    const r = await api('/api/turn', JSON.stringify({ text, lang, shot, state, history: talk.slice(-4), people: people.map(({ id, relation, name }) => ({ id, relation, name })) }), true);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await reader.read();
+      buf += dec.decode(value || new Uint8Array(), { stream: !done });
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const l of lines) if (l) {
+        const e = JSON.parse(l);
+        if (e.state) state = e.state;
+        if (e.say) { answer += (answer ? ' ' : '') + e.say; it(e.say, e.card?.kind !== 'step' ? answer : null, true); speak(e.say); }
+        if (e.card) card(e.card);
+        if (e.listen) again = true;
+      }
+      if (done) break;
+    }
+    talk.push({ role: 'user', text }, { role: 'assistant', text: answer }); talk = talk.slice(-6);
+    mode('');
+    if (again) { const mine = run; await chain; if (mine === run) reply(); }
+  } catch { fail(); }
+}
+function fail() { mode(''); status('net'); }
+
+/* ---------- экран ---------- */
+const main = $('#main');
+let turnEl = null;
+function down() { requestAnimationFrame(() => main.scrollTo({ top: main.scrollHeight, behavior: 'smooth' })); }
+function bubble(text) { home(false); turnEl = null; main.append(el('div', 'me', text.charAt(0).toUpperCase() + text.slice(1))); down(); }
+function it(text, whole, grow) {
+  home(false);
+  if (whole === null) return;                                 // шаг сценария: текст уже в карточке
+  if (!grow || !turnEl) { turnEl = el('div', 'it'); main.append(turnEl); if (whole === true) speak(text); }
+  turnEl.textContent = typeof whole === 'string' ? whole : text;
+  down();
+}
+function mode(m) { const a = $('#app'); a.classList.toggle('listen', m === 'listen'); a.classList.toggle('think', m === 'think'); $('#moon').style.setProperty('--lv', 0);
+  $('#moon').setAttribute('aria-label', t(m === 'listen' ? 'stop' : 'moon')); if (m !== 'think') status(m === 'listen' ? 'listen' : 'ready'); }
+function status(k) { $('#status').textContent = t(k); }
+function big(text, href, cls, click) { const b = el(href ? 'a' : 'button', 'big ' + (cls || ''), text); if (href) { b.href = href; if (href.startsWith('http')) { b.target = '_blank'; b.rel = 'noopener'; } } if (click) b.onclick = click; return b; }
+const wa = (p, text) => p.demo ? '#demo' : 'whatsapp://send?phone=' + digits(p.phone) + '&text=' + encodeURIComponent(text);
+const tel = (p) => p.demo ? '#demo' : 'tel:+' + digits(p.phone);
+
+function card(c) {
+  home(false);
+  const p = people.find((x) => x.id === c.id), box = el('div', 'card');
+  if (c.kind === 'message' && p) { box.append(el('div', 'to', t('to') + ': ' + label(p)), el('div', 'msg', c.text), big(t('wa'), wa(p, c.text))); }
+  else if (c.kind === 'call' && p) box.append(big(t('call') + ': ' + p.name, tel(p)));
+  else if (c.kind === 'sos') {
+    people.slice(0, 3).forEach((x, i) => { box.append(big(t('call') + ': ' + x.name, tel(x), i ? 'second' : 'red')); box.append(big(t('writeTo') + ': ' + x.name, wa(x, t('sosmsg')), 'second')); });
+    box.append(big(t('c112'), '#demo', people.length ? 'second' : 'red'));
+  }
+  else if (c.kind === 'people') box.append(big(t('add'), null, '', openPeople));
+  else if (c.kind === 'which') for (const id of c.ids) { const x = people.find((y) => y.id === id); if (x) box.append(big(label(x), null, 'second', () => {
+    if (c.then === 'call_contact') card({ kind: 'call', id }); else if (c.text) card({ kind: 'message', id, text: c.text }); else { state = { ask: 'message', person: id }; reply(); } })); }
+  else if (c.kind === 'link') box.append(big(t('open'), c.url));
+  else if (c.kind === 'howshot') box.append(big(t('pick'), null, '', () => $('#file').click()), big(t('how'), null, 'second', () => ask(t('how'))));
+  else if (c.kind === 'step') {
+    document.querySelectorAll('.card.step').forEach((x) => x.remove());
+    box.classList.add('step');
+    const bar = el('div', 'steps'); bar.setAttribute('aria-hidden', 'true'); for (let i = 0; i < c.total; i++) bar.append(el('i', i < c.n ? 'on' : ''));
+    box.append(bar, el('div', 'to', c.title), el('div', 'msg', c.text));
+    if (c.url) box.append(big(t('open'), c.url));
+    const two = el('div', 'two'); two.append(big(t('back'), null, 'second', () => { hush(); ask(t('back'), true); }), big(t('next'), null, c.url ? 'second' : '', () => { hush(); ask(t('next'), true); }));
+    box.append(two);
+  }
+  else if (c.kind === 'done') { document.querySelectorAll('.card.step').forEach((x) => x.remove()); return; }
+  else if (c.kind === 'moon') { moonOn(c); return; }
+  else return;
+  main.append(box); down();
+}
+function moonOn(c) {
+  const f = [...document.querySelectorAll('.shot')].pop();
+  if (!f) return;
+  f.querySelector('.ring')?.remove();
+  const [x, y, w, h] = c.box, [W, H] = c.size, r = el('div', 'ring' + (y / H < 0.15 ? ' low' : ''));
+  const px = W * 0.025, py = W * 0.02;
+  Object.assign(r.style, { left: (x - px) / W * 100 + '%', top: (y - py) / H * 100 + '%', width: (w + 2 * px) / W * 100 + '%', height: (h + 2 * py) / H * 100 + '%' });
+  r.innerHTML = '<svg style="color:var(--gold)" aria-hidden="true"><use href="#crescent"/></svg>';
+  f.append(r); main.append(f); down();
+}
+function home(on) {
+  if (!on) { $('#hi')?.remove(); return; }
+  main.textContent = ''; turnEl = null;
+  const h = el('div', 'hi'); h.id = 'hi'; h.append(el('h1', '', t('hello')));
+  const tr = el('div', 'try'); t('tries').forEach((x, i) => { const b = el('button', '', x); b.onclick = () => { unlock(); hush(); if (i === 3) { if (shot) ask(x); else $('#file').click(); } else ask(x); }; tr.append(b); });
+  const rt = el('div', 'row-title'); rt.append(el('span', '', t('people'))); const a = el('button', 'link', t('addp')); a.onclick = openPeople; rt.append(a);
+  const fs = el('div', 'faces'); people.forEach((p) => { const b = el('button', '', p.name); b.onclick = () => { const c = el('div', 'card'); c.append(el('div', 'to', label(p)), big(t('call'), tel(p)), big(t('wa'), wa(p, ''), 'second')); home(false); main.append(c); }; fs.append(b); });
+  const ov = el('button', 'link over', t('over')); ov.onclick = openOver;
+  h.append(tr, rt, fs, ov); main.append(h);
+}
+
+/* ---------- снимок экрана или письма ---------- */
+$('#file').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  hush(); state = {}; mode('think');
+  try {
+    const url = URL.createObjectURL(f), img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement('canvas');
+    cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.9));
+    shot = (await api('/api/shot', blob)).id;
+    home(false); turnEl = null;
+    const s = el('div', 'shot'), im = el('img'); im.alt = t('show'); im.src = URL.createObjectURL(blob); im.onload = down; s.append(im); main.append(s);
+    mode(''); it(t('look'), true); const mine = run; await chain; if (mine === run && navigator.mediaDevices?.getUserMedia) reply();
+  } catch { fail(); }
+};
+
+/* ---------- близкие: номера остаются в телефоне ---------- */
+function openOver() {                                            // «Быстрые команды» не принимают наш сертификат, поэтому адрес http
+  $('#osteps').replaceChildren(...t('overs').map((x) => el('li', '', x)));
+  $('#oaddr').textContent = `http://${location.hostname}:8080/?k=${KEY}`; $('#ocopy').textContent = t('copy'); $('#over').showModal();
+}
+$('#ocopy').onclick = async () => {
+  const a = $('#oaddr'); getSelection().selectAllChildren(a);
+  try { await navigator.clipboard.writeText(a.textContent); } catch { if (!document.execCommand('copy')) return; }
+  $('#ocopy').textContent = t('copied');
+};
+$('#oclose').onclick = () => $('#over').close();
+function openPeople() {
+  const box = $('#plist'); box.textContent = '';
+  people.forEach((p) => { const r = el('div', 'person'), d = el('div'); d.append(el('b', '', label(p)), el('small', '', '+' + digits(p.phone))); const x = el('button', '', t('del'));
+    x.onclick = () => { people = people.filter((y) => y !== p); save('ailanDemo.people', people); openPeople(); }; r.append(d, x); box.append(r); });
+  const s = $('#prel'), v = s.value; s.textContent = ''; for (const k in REL) { const o = el('option', '', lang === 'kk' ? REL[k] : k); o.value = k; s.append(o); } if (v) s.value = v;
+  $('#perr').textContent = ''; if (!$('#people').open) $('#people').showModal();
+}
+$('#padd').onsubmit = (e) => {
+  e.preventDefault(); const name = $('#pname').value.trim(), d = digits($('#pphone').value);
+  if (!name) { $('#perr').textContent = t('ename'); $('#pname').focus(); return; }
+  if (d.length < 11 || d.length > 15) { $('#perr').textContent = t('ephone'); $('#pphone').focus(); return; }
+  people.push({ id: Math.random().toString(36).slice(2), relation: $('#prel').value, name, phone: '+' + d }); save('ailanDemo.people', people);
+  $('#pname').value = $('#pphone').value = ''; openPeople();
+};
+$('#pclose').onclick = () => { $('#people').close(); if ($('#hi') || !main.children.length) home(true); };
+
+/* ---------- кнопки ---------- */
+function reply() { if (MUTE) typing(true); else listen(); }      // Ailan ждёт ответа: без звука — в поле ввода, а не в микрофон
+function typing(on) { $('#type').hidden = !on; if (on) $('#text').focus(); }
+$('#moon').onclick = () => { unlock(); if (rec) rec.stop(); else if ($('#app').classList.contains('think')) return; else listen(); };
+$('#show').onclick = () => { unlock(); if (rec) { rec.stopped = true; rec = null; } $('#file').click(); };
+$('#keys').onclick = () => { unlock(); typing($('#type').hidden); };
+$('#type').onsubmit = (e) => { e.preventDefault(); const v = $('#text').value.trim(); if (!v) return; unlock(); hush(); $('#text').value = ''; $('#text').blur(); ask(v); };
+$('#sos').onclick = () => { unlock(); hush(); home(false); it(lang === 'kk' ? 'Мен қасыңыздамын. Үлкен батырманы басыңыз.' : 'Я рядом. Нажмите большую кнопку.', true); card({ kind: 'sos' }); };
+$('.brand').onclick = () => { hush(); shot = null; state = {}; talk = []; home(true); mode(''); };
+document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { lang = b.dataset.lang; save('ailanDemo.lang', lang); hush(); paint(); }; });
+function paint() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('[data-t]').forEach((x) => { x.textContent = t(x.dataset.t); });
+  $('#text').placeholder = t('ph'); $('#text').setAttribute('aria-label', t('ph')); $('#send').setAttribute('aria-label', t('write'));
+  if ($('#hi') || !main.children.length) home(true);
+  mode('');
+}
+paint();
+</script>
+<script>
+'use strict';
+{
+const D = {"say": {"ru": {"press": "Нажмите «{t}», это {p}.", "money": "Осторожно, эта кнопка может быть про деньги. Нажимайте, только если решили сами.", "no_button": "На этом экране нужной надписи не вижу. Прокрутите экран и пришлите ещё один снимок.", "no_text": "На снимке не вижу надписей. Пришлите его ещё раз, поближе и ровнее.", "who": "Не знаю, кто это. Добавьте близкого с номером телефона.", "what": "Что написать?", "draft": "Сообщение готово, получатель {n}. Нажмите «Открыть WhatsApp», потом стрелку отправки.", "call": "Чтобы позвонить, нажмите большую кнопку: {n}.", "sos": "Я рядом. Нажмите большую кнопку, чтобы позвонить близкому.", "sos_none": "Близкие ещё не добавлены. Если плохо, нажмите «Позвонить 112».", "which": "Кому из них? Нажмите на имя.", "time": "Сейчас {h}:{m:02d}.", "date": "Сегодня {d} {mon}, {wd}.", "thanks": "Пожалуйста! Я всегда рядом.", "help": "Я напишу или позвоню близким, покажу, куда нажать на экране, объясню письмо простыми словами и поговорю с вами.", "pc": "Это я пока умею только в Ailan на компьютере.", "open": "Нажмите кнопку, и я открою.", "show": "Давайте посмотрим вместе. Сделайте снимок экрана и нажмите «Показать экран».", "sorry": "Не получилось ответить. Повторите, пожалуйста.", "done": "Готово, вы молодец!", "nothing": "Не расслышал. Повторите, пожалуйста.", "reading": "Сейчас прочитаю и объясню."}, "kk": {"press": "«{t}» дегенді басыңыз, ол {p}.", "money": "Абайлаңыз, бұл батырма ақшаға қатысты болуы мүмкін. Өзіңіз шешсеңіз ғана басыңыз.", "no_button": "Бұл экранда керек жазуды көріп тұрған жоқпын. Экранды жылжытып, тағы бір сурет жіберіңіз.", "no_text": "Суретте жазу көрінбейді. Жақынырақ әрі түзу түсіріп, қайта жіберіңіз.", "who": "Бұл кім екенін білмеймін. Жақыныңызды телефон нөмірімен қосыңыз.", "what": "Не деп жазайын?", "draft": "Хабарлама дайын, алушы {n}. «WhatsApp ашу» батырмасын, сосын жіберу көрсеткішін басыңыз.", "call": "Қоңырау шалу үшін үлкен батырманы басыңыз: {n}.", "sos": "Мен қасыңыздамын. Жақыныңызға қоңырау шалу үшін үлкен батырманы басыңыз.", "sos_none": "Жақындарыңыз әлі қосылмаған. Жағдайыңыз нашар болса, «112-ге қоңырау шалу» батырмасын басыңыз.", "which": "Қайсысына? Атын басыңыз.", "time": "Қазір сағат {h}:{m:02d}.", "date": "Бүгін {d} {mon}, {wd}.", "thanks": "Оқасы жоқ! Мен әрқашан қасыңыздамын.", "help": "Жақындарыңызға жазуға не қоңырау шалуға көмектесемін, экранда қайда басуды көрсетемін, хатты қарапайым сөзбен түсіндіремін және сізбен әңгімелесемін.", "pc": "Мұны әзірге тек компьютердегі Ailan істей алады.", "open": "Батырманы басыңыз, мен ашамын.", "show": "Бірге қарайық. Экранның суретін түсіріп, «Экранды көрсету» батырмасын басыңыз.", "sorry": "Жауап бере алмадым. Қайталап айтыңызшы.", "done": "Дайын, жарайсыз!", "nothing": "Естімей қалдым. Қайталап айтыңызшы.", "reading": "Қазір оқып, түсіндіремін."}}, "months": {"ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], "kk": ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"]}, "days": {"ru": ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"], "kk": ["дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі", "жексенбі"]}, "scam": {"ru": "Это похоже на мошенников. Никому не говорите код и пароль и не переводите деньги. Положите трубку и сами позвоните в банк по номеру на карте или близкому человеку.", "kk": "Бұл алаяқтарға ұқсайды. Кодты да, құпиясөзді де ешкімге айтпаңыз, ақша аудармаңыз. Тұтқаны қойып, банкке картадағы нөмірмен өзіңіз хабарласыңыз немесе жақын адамыңызға айтыңыз."}, "pills": {"ru": "О лекарствах и дозах спросите врача или аптекаря: я могу ошибиться. Если стало плохо, звоните 103.", "kk": "Дәрі мен мөлшерін дәрігерден не дәріханадан сұраңыз: мен қателесуім мүмкін. Жағдайыңыз нашарласа, 103-ке қоңырау шалыңыз."}, "trap": {"ru": "Это похоже на мошенников. Не переходите по ссылке, никому не говорите код и пароль и не переводите деньги. Если сомневаетесь, сами позвоните в банк по номеру на карте.", "kk": "Бұл алаяқтарға ұқсайды. Сілтемеге өтпеңіз, кодты да, құпиясөзді де ешкімге айтпаңыз, ақша аудармаңыз. Күмәндансаңыз, банкке картадағы нөмірмен өзіңіз хабарласыңыз."}, "place": {"ru": [["вверху", "посередине", "внизу"], [" слева", "", " справа"]], "kk": [["жоғарыда", "ортада", "төменде"], [" сол жақта", "", " оң жақта"]]}, "forms": {"мама": "мама маме маму мамы мамой мамочка мамочке мамуля мамуле мать матери ана анам анама анамды анамнан анашым анашыма анаға анамен шешем шешеме шешеге", "папа": "папа папе папу папы папой папочка папочке отец отцу отца әке әкем әкеме әкемді әкеге әкеммен папам папама", "дочь": "дочь дочери дочка дочке дочку дочки доченька доченьке дочурка дочурке қызым қызыма қызымды қызымнан қызыммен", "сын": "сын сыну сына сыном сынок сынку сыночек сыночку ұлым ұлыма ұлымды ұлымнан ұлыммен", "внук": "внук внуку внука внуком немерем немереме немеремді немереге", "внучка": "внучка внучке внучку внучкой", "брат": "брат брату брата братом братишка братишке ағам ағама ағаға інім ініме інімді", "сестра": "сестра сестре сестру сестрой сестрёнка сестренка сестрёнке сестренке әпкем әпкеме сіңлім сіңліме қарындасым қарындасыма", "апа": "апа апам апама апаға апайым апайыма", "жена": "жена жене жену женой әйелім әйеліме", "муж": "муж мужу мужа мужем күйеуім күйеуіме", "бабушка": "бабушка бабушке бабушку бабуля бабуле әжем әжеме әжеге", "дедушка": "дедушка дедушке дедушку дедуля дедуле дед деду ата атам атама атаға"}, "order": ["shot", "photo", "bigtext", "egov"], "scen": {"bigtext": {"title": {"ru": "Сделать буквы крупнее", "kk": "Әріптерді үлкейту"}, "match": "(?:букв|шрифт|текст|әріп|қаріп|мәтін).*(?:круп|больш|увелич|мелк|үлкей|ірі|ұсақ)|(?:круп|больш|увелич|мелк|үлкей|ірі|ұсақ).*(?:букв|шрифт|текст|әріп|қаріп|мәтін)", "steps": [{"ru": "Выйдите на главный экран и нажмите «Настройки», это серый значок с шестерёнкой.", "kk": "Басты экранға шығып, «Настройки» белгішесін басыңыз, ол тісті дөңгелегі бар сұр белгіше."}, {"ru": "Прокрутите немного вниз и нажмите «Экран и яркость».", "kk": "Сәл төмен жылжытып, «Экран и яркость» дегенді басыңыз."}, {"ru": "Нажмите «Размер текста».", "kk": "«Размер текста» дегенді басыңыз."}, {"ru": "Внизу потяните кружок вправо. Буквы станут крупнее сразу.", "kk": "Төмендегі дөңгелекті оңға қарай тартыңыз. Әріптер бірден үлкейеді."}]}, "photo": {"title": {"ru": "Отправить фото в WhatsApp", "kk": "WhatsApp арқылы фото жіберу"}, "match": "(?:фото|снимок|картинк|сурет).*(?:отправ|послать|пошл|скину|жібер|сал)|(?:отправ|послать|пошл|скину|жібер).*(?:фото|снимок|картинк|сурет)", "steps": [{"ru": "Откройте WhatsApp. Для этого нажмите большую кнопку ниже, потом вернитесь ко мне.", "url": "whatsapp://", "kk": "WhatsApp ашыңыз. Ол үшін төмендегі үлкен батырманы басыңыз, сосын маған оралыңыз."}, {"ru": "Нажмите на имя человека, которому хотите отправить фото.", "kk": "Фото жібергіңіз келетін адамның атын басыңыз."}, {"ru": "Внизу слева, рядом со строкой для письма, нажмите плюс.", "kk": "Төменде сол жақта, жазу жолының қасындағы плюсті басыңыз."}, {"ru": "Нажмите «Фото» и выберите нужный снимок.", "kk": "«Фото» дегенді басып, керек суретті таңдаңыз."}, {"ru": "Внизу справа нажмите круглую кнопку со стрелкой. Фото уйдёт.", "kk": "Төменде оң жақтағы көрсеткіші бар дөңгелек батырманы басыңыз. Фото жіберіледі."}]}, "egov": {"title": {"ru": "Найти справку на eGov", "kk": "eGov-тан анықтама табу"}, "match": "справк|анықтама|(?:^|\\s)(?:егов|egov|е гов)", "steps": [{"ru": "Откройте сайт eGov большой кнопкой ниже.", "url": "https://egov.kz/", "kk": "Төмендегі үлкен батырмамен eGov сайтын ашыңыз."}, {"ru": "Нажмите на строку поиска и напишите, какая справка нужна. Например, «несудимость».", "kk": "Іздеу жолын басып, қандай анықтама керек екенін жазыңыз. Мысалы, «соттылық»."}, {"ru": "Нажмите на нужную справку в списке.", "kk": "Тізімнен керек анықтаманы басыңыз."}, {"ru": "Сайт попросит войти. Входите сами и никому не говорите код из СМС, даже если позвонят из банка или полиции.", "kk": "Сайт кіруді сұрайды. Өзіңіз кіріңіз және СМС-кодты ешкімге айтпаңыз, тіпті банктен не полициядан қоңырау шалса да."}]}, "shot": {"title": {"ru": "Сделать снимок экрана", "kk": "Экранның суретін түсіру"}, "match": "(?:снимок|фото|скрин[\\p{L}\\p{N}_]*|сурет[\\p{L}\\p{N}_]*)\\s*(?:\\S+\\s+)?экран|скриншот|экран[\\p{L}\\p{N}_]*\\s+сурет", "steps": [{"ru": "Откройте то, что хотите мне показать.", "kk": "Маған көрсеткіңіз келетін нәрсені ашыңыз."}, {"ru": "Нажмите вместе боковую кнопку справа и кнопку громкости вверх слева, и сразу отпустите.", "kk": "Оң жақтағы бүйір батырма мен сол жақтағы дыбысты көтеру батырмасын бірге басып, бірден жіберіңіз."}, {"ru": "Вернитесь ко мне, нажмите «Показать экран» и выберите последний снимок.", "kk": "Маған оралып, «Экранды көрсету» батырмасын басып, соңғы суретті таңдаңыз."}]}}, "re": {"explain": ["объясн|прочит|прочт|что (?:здесь|тут|это|написан|от меня|хотят)|о ч[её]м|переск|мошенн|түсіндір|оқы|не жаз|не туралы|бұл не|алаяқ", "iu"], "howto": ["(?:^|\\s)(?:как|где|куда|қалай|қайда|қай жер)(?:\\s|$)", "iu"], "phone": ["наж|кнопк|экран|телефон|айфон|настро|включ|выключ|отправ|найти|сохран|скач|поменя|убрать|батырма|экран|телефон|баптау|қос|өшір|жібер|тап|сақта", "iu"], "scam": ["(?=.*(?:(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))код|парол|пин|(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))cvv|ден(?:ьги|ег)|карт[аыуе](?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))|картаның|құпиясөз|ақша))(?=.*(?:прос[яи]т|требу|звон(?:ят|ит|или)|говорят|сұра[пйд]|қоңырау шал|талап ет))", "isu"], "pills": ["(?=.*(?:таблет|лекарств|\bдоз[ауы]\b|дәрі(?!гер)))(?=.*(?:сколько|как(?:ие|ую|ое)\b|можно|что|қанша|қандай|бола ма))", "isu"], "next": ["дальше|далее|готово|сделал|нажал|есть|получилось|следующ|открыл|вернул|^да$|^ага$|келесі|болды|бастым|аштым|дайын|^иә$", "iu"], "back": ["(?:^|\\s)(?:назад|предыдущ[\\p{L}\\p{N}_]*|артқа|алдыңғы)(?:\\s|$)", "iu"], "again": ["повтор|ещ[её] раз|не понял|қайтала|тағы бір|түсінбе", "iu"], "stop": ["хватит|стоп|отмена|закончи|не надо|жетеді|тоқта|керек емес", "iu"]}, "boxes": {"settings": {"Wi-Fi": [222, 375, 118, 66], "Bluetooth": [222, 522, 220, 66], "Сотовая связь": [222, 669, 330, 66], "Уведомления": [222, 879, 314, 66], "Звуки": [222, 1026, 134, 66], "Фокусирование": [222, 1173, 369, 66], "Основные": [222, 1383, 241, 66], "Универсальный доступ": [222, 1530, 539, 66], "Экран и яркость": [222, 1677, 381, 66], "Обои": [222, 1824, 128, 66], "Аккумулятор": [222, 1971, 302, 66]}, "settings_size": [1179, 2280], "sms": {}, "sms_size": [1179, 1200]}};
+// Демо страницы iPhone для сайта: вместо ноутбука отвечает этот код, тексты те же, что у настоящего Ailan.
+// D вставляет build.py из server.py, brain.py, scenarios.py и contacts.py. Модели нет: свободный разговор
+// и чужие снимки — только у настоящего Ailan. Звонки и отправка вымышленным близким выключены.
+const NOTE = {
+  ru: { note: 'Демо: ответы заготовлены заранее, звонки и сообщения выключены. Настоящий Ailan отвечает на любой вопрос с ноутбука.',
+    off: 'В демо звонки и сообщения выключены.', samples: 'Учебные снимки', settings: 'Экран настроек', sms: 'СМС от «банка»', own: 'Свой снимок',
+    ownSay: 'В демо я читаю только учебные снимки. Настоящий Ailan читает любой экран и письмо.',
+    settingsSay: 'Это экран настроек iPhone. Здесь включают Wi-Fi, меняют звук, яркость и размер букв.',
+    free: 'Это демо: я отвечаю на примеры с главного экрана и на учебные снимки. Настоящий Ailan отвечает на любой вопрос.',
+    settingsTry: ['Плохо вижу буквы', 'Где включить Wi-Fi?', 'Как сделать звук громче?'], smsTry: ['Что здесь написано?', 'Это мошенники?'] },
+  kk: { note: 'Демо: жауаптар алдын ала дайындалған, қоңырау мен хабарлама өшірулі. Нағыз Ailan ноутбук арқылы кез келген сұраққа жауап береді.',
+    off: 'Демода қоңырау мен хабарлама өшірулі.', samples: 'Оқу суреттері', settings: 'Баптаулар экраны', sms: '«Банктен» келген СМС', own: 'Өз суретім',
+    ownSay: 'Демода мен тек оқу суреттерін оқимын. Нағыз Ailan кез келген экран мен хатты оқиды.',
+    settingsSay: 'Бұл iPhone баптаулар экраны. Мұнда Wi-Fi қосылады, дыбыс, жарық және әріп өлшемі өзгертіледі.',
+    free: 'Бұл демо: мен басты экрандағы мысалдарға және оқу суреттеріне жауап беремін. Нағыз Ailan кез келген сұраққа жауап береді.',
+    settingsTry: ['Әріптерді нашар көремін', 'Wi-Fi қайда қосылады?', 'Дыбысты қалай қаттырақ етемін?'], smsTry: ['Мұнда не жазылған?', 'Бұл алаяқтар ма?'] },
+};
+const RX = ([src, flags]) => new RegExp(src, flags);
+const R = Object.fromEntries(Object.entries(D.re).map(([k, v]) => [k, RX(v)]));
+const SCEN = Object.fromEntries(D.order.map((k) => [k, RX([D.scen[k].match, 'u'])]));
+const RELATION = {};
+for (const [k, forms] of Object.entries(D.forms)) for (const w of forms.split(' ')) RELATION[w] = k;
+// rules.py: SOS, время, спасибо — в коротком виде
+const SOS = /^(?:sos|сос|помогите|спасите|мне плохо|нужна помощь|вызови помощь)$|^(?:мне\s+(?:очень\s+)?(?:плохо|худо)|(?:мне\s+)?(?:срочно\s+)?нужна\s+помощь)(?:[\s,!.].*)?$|^(?:көмектесіңдер|көмектесіңіздер|көмектесіңіз|көмектесші|құтқарыңдар|(?:маған\s+)?көмек\s+керек|маған\s+жаман)/iu;
+const CLOCK = /котор\S* час|сколько (?:сейчас )?времени|какое (?:сегодня )?число|какой (?:сегодня )?день|сағат неше|қазір сағат|бүгін қай күн|бүгін нешесі/iu;
+const DATE = /число|день|күн|нешесі/iu;
+const THANKS = /спасибо|благодарю|рахмет|рақмет/iu;
+// какую надпись на учебном экране настроек ищет человек (у настоящего Ailan это решает модель)
+const BUTTONS = [['Экран и яркость', /букв|шрифт|текст|мелк|крупн|ярк|вижу|әріп|қаріп|мәтін|жарық|көр/iu], ['Wi-Fi', /wi-?fi|вай|интернет|ғаламтор/iu],
+  ['Bluetooth', /bluetooth|блютуз|наушник|құлаққап/iu], ['Звуки', /звук|громк|рингтон|дыбыс|қатты/iu], ['Уведомления', /уведомл|хабарланд/iu],
+  ['Аккумулятор', /батар|заряд|аккум|қуат/iu], ['Обои', /обои|заставк|тұсқағаз/iu], ['Сотовая связь', /сотов|мобильн|связь|байланыс/iu],
+  ['Универсальный доступ', /доступ|лупа|қолжетім/iu], ['Фокусирование', /не беспок|фокус|мазаламау/iu], ['Основные', /основн|обновл|негізгі|жаңарт/iu]];
+let pending = null;
+
+const words = (s) => s.toLowerCase().replace(/ё/g, 'е').match(/\p{L}+/gu) || [];
+function findPeople(spoken, list) {
+  for (const w of words(spoken)) if (RELATION[w]) return list.filter((p) => p.relation === RELATION[w]);
+  const w = words(spoken)[0] || '', stem = w.length > 4 ? w.slice(0, -2) : w;
+  return stem.length < 3 ? [] : list.filter((p) => p.name.toLowerCase().startsWith(stem));
+}
+function goalOf(text) {
+  const s = text.trim().replace(/[.!?]+$/, '');
+  let m;
+  if ((m = s.match(/^(?:напиши|напишите|отправь|отправьте|передай|передайте|скажи|скажите)\s+(?:сообщение\s+|смс\s+)?(\S+?)[,:]?\s+(?:что\s+|чтобы\s+)?(.+)$/iu))) return { call: false, who: m[1], msg: m[2] };
+  if ((m = s.match(/^(?:напиши|напишите|отправь|отправьте)\s+(?:сообщение\s+|смс\s+)?(\S+)$/iu))) return { call: false, who: m[1], msg: '' };
+  if ((m = s.match(/^(?:позвони|позвоните|набери|наберите)\s+(.+)$/iu))) return { call: true, who: m[1] };
+  if ((m = s.match(/^(\S+)\s+(.+?)\s+деп\s+(?:жаз|жібер|айт)/iu))) return { call: false, who: m[1], msg: m[2] };
+  if ((m = s.match(/^(\S+)\s+(?:хабарлама\s+)?(?:жаз|жібер)\S*$/iu))) return { call: false, who: m[1], msg: '' };
+  if ((m = s.match(/^(\S+)\s+(?:қоңырау\s+шал|звондат)/iu))) return { call: true, who: m[1] };
+  return null;
+}
+function place(b, w, h, lang) {
+  const [rows, cols] = D.place[lang], cy = (b[1] + b[3] / 2) / h, cx = (b[0] + b[2] / 2) / w;
+  return rows[cy < 0.33 ? 0 : cy < 0.67 ? 1 : 2] + cols[cx < 0.33 ? 0 : cx < 0.67 ? 1 : 2];
+}
+function step(sid, n, lang) {
+  const say = (k) => D.say[lang][k], steps = D.scen[sid].steps;
+  if (n >= steps.length) return [{ say: say('done'), state: {}, card: { kind: 'done' } }];
+  if (n < 0) return [{ say: say('thanks'), state: {} }];
+  const s = steps[n];
+  return [{ say: s[lang], state: { scenario: sid, step: n },
+    card: { kind: 'step', title: D.scen[sid].title[lang], n: n + 1, total: steps.length, text: s[lang], url: s.url } }];
+}
+function move(st, text) {
+  const n = Number(st.step) || 0;
+  if (R.stop.test(text)) return -1;
+  if (R.again.test(text)) return n;
+  if (R.back.test(text)) return Math.max(0, n - 1);
+  if (R.next.test(text)) return n + 1;
+  return null;
+}
+function draft(pid, text, list, lang) {
+  const who = list.find((p) => p.id === pid);
+  if (!who) return [{ say: D.say[lang].who, card: { kind: 'people' } }];
+  return [{ say: D.say[lang].draft.replace('{n}', who.name), card: { kind: 'message', id: pid, text: text[0].toUpperCase() + text.slice(1) } }];
+}
+function look(id, text, lang) {
+  const say = (k) => D.say[lang][k], N = NOTE[lang];
+  if (id === 'own') return [{ say: N.ownSay }];
+  if (R.explain.test(text)) return id === 'sms' ? [{ say: say('reading') }, { say: D.trap[lang] }] : [{ say: N.settingsSay }];
+  const boxes = D.boxes[id], low = text.toLowerCase();
+  const name = (BUTTONS.find(([n, re]) => boxes[n] && re.test(text)) || [Object.keys(boxes).find((n) => low.includes(n.toLowerCase()))])[0];
+  if (!name) return [{ say: say('no_button') }];
+  const b = boxes[name], [W, H] = D.boxes[id + '_size'];
+  return [{ say: say('press').replace('{t}', name).replace('{p}', place(b, W, H, lang)), card: { kind: 'moon', shot: id, box: b, size: [W, H] } }];
+}
+function turn(q) {                                               // повторяет порядок turn() в server.py
+  const lang = q.lang === 'kk' ? 'kk' : 'ru', text = String(q.text || '').trim(), st = q.state || {}, list = q.people || [];
+  const say = (k) => D.say[lang][k];
+  if (!text) return [{ say: say('nothing') }];
+  if (st.ask === 'message') return [{ state: {} }, ...draft(st.person, text, list, lang)];
+  if (st.scenario) { const n = move(st, text); if (n !== null) return step(st.scenario, n, lang); }
+  if (SOS.test(text)) return [{ say: say(list.length ? 'sos' : 'sos_none'), card: { kind: 'sos' } }];
+  const goal = R.howto.test(text) ? null : goalOf(text);
+  if (goal) {
+    const hits = findPeople(goal.who, list);
+    if (!hits.length) return [{ say: say('who'), card: { kind: 'people' } }];
+    if (hits.length > 1) return [{ say: say('which'), card: { kind: 'which', ids: hits.map((h) => h.id), then: goal.call ? 'call_contact' : 'send_message', text: goal.msg || '' } }];
+    if (goal.call) return [{ say: say('call').replace('{n}', hits[0].name), card: { kind: 'call', id: hits[0].id } }];
+    if (!goal.msg) return [{ say: say('what'), state: { ask: 'message', person: hits[0].id }, listen: true }];
+    return draft(hits[0].id, goal.msg, list, lang);
+  }
+  if (q.shot) return look(q.shot, text, lang);
+  const sid = D.order.find((k) => SCEN[k].test(text.toLowerCase()));
+  if (sid) return step(sid, 0, lang);
+  if (R.howto.test(text) && R.phone.test(text)) return [{ say: say('show'), card: { kind: 'howshot' } }];
+  if (R.scam.test(text)) return [{ say: D.scam[lang] }];
+  if (R.pills.test(text)) return [{ say: D.pills[lang] }];
+  if (CLOCK.test(text)) {
+    const d = new Date(), dt = DATE.test(text);
+    return [{ say: say(dt ? 'date' : 'time').replace('{h}', d.getHours()).replace('{m:02d}', String(d.getMinutes()).padStart(2, '0'))
+      .replace('{d}', d.getDate()).replace('{mon}', D.months[lang][d.getMonth()]).replace('{wd}', D.days[lang][(d.getDay() + 6) % 7]) }];
+  }
+  if (THANKS.test(text)) return [{ say: say('thanks') }];
+  return [{ say: NOTE[lang].free }];
+}
+
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+window.demoApi = async (path, body) => {
+  if (path.startsWith('/api/hello')) return { ok: true };
+  if (path.startsWith('/api/shot')) {
+    const id = pending || 'own', size = D.boxes[id + '_size'] || [0, 0]; pending = null; await wait(300);
+    return { id, w: size[0], h: size[1] };
+  }
+  if (path.startsWith('/api/turn')) { await wait(600); return new Response(turn(JSON.parse(body)).map((e) => JSON.stringify(e)).join('\n') + '\n'); }
+  throw new Error('demo: ' + path);
+};
+
+/* ---------- что меняется на странице ---------- */
+const file = $('#file'), pickOwn = file.click.bind(file);
+async function sample(name) {
+  const blob = await (await fetch(name + '.png')).blob();
+  pending = name;
+  await file.onchange({ target: { files: [new File([blob], name + '.png', { type: 'image/png' })], value: '' } });
+  const c = el('div', 'card');
+  for (const x of NOTE[lang][name + 'Try']) c.append(big(x, null, 'second', () => { typing(false); ask(x); }));
+  main.append(c); down();
+}
+file.click = () => {                                             // «Показать экран»: учебные снимки или свой
+  hush(); typing(false); home(false);
+  const N = NOTE[lang], c = el('div', 'card');
+  c.append(el('div', 'to', N.samples), big(N.settings, null, '', () => sample('settings')), big(N.sms, null, 'second', () => sample('sms')), big(N.own, null, 'second', pickOwn));
+  main.append(c); down();
+};
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+listen = () => {                                                 // голос распознаёт сам браузер; нет его — поле ввода
+  hush();
+  if (!SR) { typing(true); return; }
+  const r = new SR();
+  let said = '';
+  r.lang = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
+  r.onresult = (e) => { said = e.results[0][0].transcript; };
+  r.onend = () => { rec = null; if (said) ask(said); else { mode(''); typing(true); } };
+  rec = { stop: () => r.stop() };
+  mode('listen');
+  try { r.start(); } catch { rec = null; mode(''); typing(true); }
+};
+const home0 = home;
+home = (on) => { home0(on); if (on) $('#hi')?.prepend(el('p', 'demo-note', NOTE[lang].note)); };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#demo"]')) { e.preventDefault(); $('#status').textContent = NOTE[lang].off; }
+});
+paint();
+}
+</script>
+</body>
+</html>
