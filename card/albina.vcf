@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Бактыгалиева;Альбина;;;
+FN:Альбина Бактыгалиева
+ORG:Ailan
+TITLE:CTO · сооснователь
+item1.URL:https://t.me/affosya
+item1.X-ABLabel:Telegram
+item2.URL:https://yezhx.github.io/ailan-landing/
+item2.X-ABLabel:Ailan
+NOTE:Ailan — голосовой помощник для компьютера на казахском и русском
+END:VCARD

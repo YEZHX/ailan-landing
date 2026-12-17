@@ -14,7 +14,8 @@
 <link rel="apple-touch-icon" href="../phone/icon.png">
 <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
 <!-- Визитка команды Ailan: карта как в Wallet. Лицо — логотип, слоган, контакты; оборот — QR-код на сайт.
-     QR-код вставляет tools/card.py (в блок .qr), контакт для «Сохранить» — yerbota.vcf. -->
+     Визитка у каждого своя: ?p=asiya, ?p=albina, без параметра — Ербота. Данные людей, QR-код и файлы контактов
+     пишет tools/card.py — правьте там, а не здесь. sw.js держит визитку в памяти телефона: открывается и без интернета. -->
 <style>
 @font-face { font-family: Onest; src: url(../phone/font.ttf); font-weight: 100 900; font-display: swap; }
 :root {
@@ -93,11 +94,14 @@ button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transpar
 
 /* ---------- действия ---------- */
 .hint { text-align: center; color: var(--muted); font-size: 13px; margin: -4px 0 0; }
-.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.actions { display: grid; gap: 10px; }
+.row { display: flex; gap: 10px; }
+.row .btn { flex: 1; }
+[hidden] { display: none !important; }
 .btn { display: grid; place-items: center; gap: 6px; padding: 14px 8px; border-radius: 16px; text-decoration: none; text-align: center;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); font-size: 13px; font-weight: 600; }
 .btn svg { width: 22px; height: 22px; color: var(--gold); }
-.btn--main { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 10px; padding: 16px; font-size: 16px;
+.btn--main { grid-auto-flow: column; justify-content: center; gap: 10px; padding: 16px; font-size: 16px;
   background: linear-gradient(100deg, #D99A1E, var(--gold) 40%, #FFD46B); color: #1A1405; border: 0; }
 .btn--main svg { color: #1A1405; }
 .btn:active { transform: scale(.98); }
@@ -144,21 +148,21 @@ button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transpar
   <p class="hint" id="hint" data-t="hint"></p>
 
   <nav class="actions">
-    <a class="btn btn--main" href="yerbota.vcf" download="Ailan — Yerbota.vcf">
+    <a class="btn btn--main" id="save">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span data-t="save"></span></a>
+    <div class="row">
     <a class="btn" id="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="call"></span></a>
     <a class="btn" id="wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+    <a class="btn" id="tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5L17 7l-6 7.5 7 5.5z"/></svg><span>Telegram</span></a>
     <a class="btn" href="../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#mark"/></svg><span data-t="site"></span></a>
+    </div>
   </nav>
 </main>
 
 <script>
 'use strict';
-// Основные контакты команды: сейчас один, карта рассчитана на трёх (добавить строку сюда и в vcf).
-const PEOPLE = [
-  { name: { ru: 'Ербота Жаксылыков', kk: 'Ербота Жаксылыков', en: 'Yerbota Zhaksylykov' },
-    role: { ru: 'CEO · основатель', kk: 'CEO · негізін қалаушы', en: 'CEO · founder' }, phone: '+7 776 507 12 00' },
-];
+/*people*/const PEOPLE = {"yerbota": {"name": {"ru": "Ербота Жаксылыков", "kk": "Ербота Жаксылыков", "en": "Yerbota Zhaksylykov"}, "role": {"ru": "CEO · основатель", "kk": "CEO · негізін қалаушы", "en": "CEO · founder"}, "phone": "+7 776 507 12 00"}, "asiya": {"name": {"ru": "Әсия Төлеубек", "kk": "Әсия Төлеубек", "en": "Assiya Toleubek"}, "role": {"ru": "CPO · сооснователь", "kk": "CPO · тең құрылтайшы", "en": "CPO · co-founder"}, "tg": "asiyasiyasiya"}, "albina": {"name": {"ru": "Альбина Бактыгалиева", "kk": "Альбина Бактыгалиева", "en": "Albina Baktygalieva"}, "role": {"ru": "CTO · сооснователь", "kk": "CTO · тең құрылтайшы", "en": "CTO · co-founder"}, "tg": "affosya"}};/*/people*/
+const query = new URLSearchParams(location.search), ID = PEOPLE[query.get('p')] ? query.get('p') : 'yerbota', who = PEOPLE[ID];
 const T = {
   ru: { team: 'Визитка', tag: 'Команда', slogan: 'Помощник, который <em>всегда рядом</em>',
     sub: 'Голосовой помощник для компьютера на казахском и русском', scan: 'Наведите камеру — откроется сайт Ailan',
@@ -172,7 +176,7 @@ const T = {
 };
 const $ = (s) => document.querySelector(s);
 const digits = (p) => p.replace(/\D/g, '');
-let lang = new URLSearchParams(location.search).get('lang') || (navigator.language || 'ru').slice(0, 2);
+let lang = query.get('lang') || (navigator.language || 'ru').slice(0, 2);
 if (!T[lang]) lang = 'ru';
 
 function paint() {
@@ -181,16 +185,20 @@ function paint() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
   $('#slogan').innerHTML = t.slogan;                               // только свои строки из T
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  $('#people').replaceChildren(...PEOPLE.map((p) => {
-    const row = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), a = document.createElement('a');
-    row.className = 'person'; b.textContent = p.name[lang]; s.textContent = p.role[lang];
-    a.href = 'tel:+' + digits(p.phone); a.textContent = p.phone; a.addEventListener('click', (e) => e.stopPropagation());
-    row.append(b, s, a); return row;
-  }));
+  document.title = 'Ailan — ' + who.name[lang];
+  const row = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), a = document.createElement('a');
+  row.className = 'person'; b.textContent = who.name[lang]; s.textContent = who.role[lang];
+  a.href = who.phone ? 'tel:+' + digits(who.phone) : 'https://t.me/' + who.tg; a.textContent = who.phone || '@' + who.tg;
+  a.addEventListener('click', (e) => e.stopPropagation());
+  row.append(b, s, a);
+  $('#people').replaceChildren(row);
 }
 document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { lang = b.dataset.lang; paint(); }; });
-$('#call').href = 'tel:+' + digits(PEOPLE[0].phone);
-$('#wa').href = 'https://wa.me/' + digits(PEOPLE[0].phone);
+$('#save').href = ID + '.vcf'; $('#save').download = 'Ailan — ' + who.name.en + '.vcf';
+if (who.phone) { $('#call').href = 'tel:+' + digits(who.phone); $('#wa').href = 'https://wa.me/' + digits(who.phone); }
+else { $('#call').hidden = $('#wa').hidden = true; }
+if (who.tg) $('#tg').href = 'https://t.me/' + who.tg; else $('#tg').hidden = true;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* переворот и наклон: карта чуть следует за пальцем или мышью, блик бежит по фольге */
 const card = $('#card');
