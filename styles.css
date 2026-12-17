@@ -469,7 +469,7 @@ html.a11y-large .header__tools { margin-left: auto; }
 /* Шапка не должна переноситься: сначала уходит кнопка «Попробовать», потом меню.
    Казахское меню длиннее остальных, и вместе с кнопкой не помещается даже в 1200px — там кнопки нет. */
 .header__cta { white-space: nowrap; }
-html[lang="kk"] .header__cta { display: none; }
+html[lang="kk"] .header__cta, html[lang="ru"] .header__cta { display: none; }   /* с пунктом «Новости» и русское меню с кнопкой шире контейнера 1200px */
 @media (max-width: 1260px) {
   .header__cta { display: none; }
 }
@@ -530,4 +530,20 @@ html[lang="kk"] .header__cta { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
+}
+
+/* Новости: лента карточек, свежие сверху; дата слева, на телефоне — над заголовком */
+.news { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1.25rem; max-width: 56rem; }
+.news__item { grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: 2rem; }
+.news__date { padding-top: 0.25rem; color: var(--accent); font: 800 0.9375rem/1.4 var(--body); }
+.news__body { display: grid; gap: 0.75rem; }
+.news__link { justify-self: start; color: var(--accent); font-weight: 700; }
+@media (max-width: 640px) {
+  .news__item { grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem; }
+}
+/* С пунктом «Жаңалықтар» казахское меню не помещается уже до 1230px: сворачиваем его раньше остальных */
+@media (max-width: 1260px) {
+  html[lang="kk"] .nav:not(.is-open) { display: none; }
+  html[lang="kk"] .menu-btn { display: inline-grid; }
+  html[lang="kk"] .header__tools { margin-left: auto; }
 }

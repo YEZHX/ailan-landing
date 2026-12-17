@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
 <!-- ?v=2: до 17.09 стили и иконки кешировались на неделю, номер версии заставляет браузер скачать их заново -->
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>
   // Настройки доступности и язык применяются до отрисовки, чтобы страница не мигала.
   try {
@@ -38,6 +38,7 @@
       <a href="#how" data-i18n="nav.how">Как это работает</a>
       <a href="#family" data-i18n="nav.family">Для семьи</a>
       <a href="#team" data-i18n="nav.team">Команда</a>
+      <a href="#news" data-i18n="nav.news">Новости</a>
     </nav>
     <div class="header__tools">
       <div class="lang" role="group" aria-label="Language">
@@ -426,6 +427,68 @@
   </div>
 </section>
 
+<section class="section" id="news" aria-labelledby="news-title">
+  <div class="container">
+    <header class="section__head">
+      <p class="pill" data-i18n="news.eyebrow">Новости</p>
+      <h2 class="h2" id="news-title" data-i18n="news.title">Что нового в Ailan</h2>
+      <p class="lead" data-i18n="news.lead">Рассказываем, что сделали за последние месяцы: от первой версии без интернета до iPhone.</p>
+    </header>
+    <ol class="news">
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-12-08" data-i18n="news.n1.date">8 декабря 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n1.title">«Покажи, куда нажать»</h3>
+          <p data-i18n="news.n1.text">Спросите прямо в программе, например «где сделать буквы крупнее». Ailan прочитает окно и обведёт нужную кнопку золотой рамкой. Нажимаете вы сами, а Ailan видит нажатие и подсказывает следующий шаг. Пока это пробная версия, в установщик она ещё не входит.</p>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-12-07" data-i18n="news.n2.date">7 декабря 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n2.title">Ailan на iPhone</h3>
+          <p data-i18n="news.n2.text">Ранняя версия для iPhone: телефон слушает и показывает, а речь распознаёт и думает ваш ноутбук, без облака. Можно написать или позвонить близкому, пройти подсказки по шагам, а по снимку экрана Ailan покажет, куда нажать, или объяснит письмо.</p>
+          <a class="news__link" href="phone/" data-i18n="news.demo">Открыть демо на телефоне →</a>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-11-30" data-i18n="news.n3.date">30 ноября 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n3.title">Новый вид «Ночь»</h3>
+          <p data-i18n="news.n3.text">Ailan перерисован целиком: ночное небо, золотая луна-кнопка, крупные надписи и красная кнопка SOS всегда на виду. Есть и светлая тема «День». При первом запуске Ailan за 8 простых шагов знакомится с человеком: язык, имя, близкие, размер букв.</p>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-11-30" data-i18n="news.n4.date">30 ноября 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n4.title">SOS сразу троим близким</h3>
+          <p data-i18n="news.n4.text">Скажите «мне плохо» или «помогите». Ailan переспросит и после одного «да» отправит сообщение до трёх близких в WhatsApp или Telegram, а первому из них позвонит.</p>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-11-30" data-i18n="news.n5.date">30 ноября 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n5.title">Печатает и читает вслух</h3>
+          <p data-i18n="news.n5.text">«Напечатай: спасибо, получил» — Ailan сам наберёт текст там, где стоит курсор, но отправлять не будет. «Прочитай выделенное» — прочитает выделенный текст вслух. А на «который час» теперь отвечает сразу, без интернета.</p>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-10-27" data-i18n="news.n6.date">27 октября 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n6.title">Ailan можно скачать для Windows</h3>
+          <p data-i18n="news.n6.text">На сайте появилась кнопка «Скачать для Windows». Распакуйте архив, дважды щёлкните install.cmd — и Ailan появится в «Пуске» и на рабочем столе. Без регистрации. Нужен компьютер с Windows 10 или 11 и 8 ГБ памяти.</p>
+        </div>
+      </li>
+      <li class="card news__item">
+        <time class="news__date" datetime="2026-10-04" data-i18n="news.n7.date">4 октября 2026</time>
+        <div class="news__body">
+          <h3 class="h3" data-i18n="news.n7.title">Работает без интернета</h3>
+          <p data-i18n="news.n7.text">Ailan собран заново: распознавание казахской и русской речи, голос и команды работают прямо на компьютере. Интернет нужен только для сообщений и звонков близким.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section class="section cta" id="try" aria-labelledby="try-title">
   <div class="container cta__inner">
     <p class="pill" data-i18n="cta.eyebrow">Бесплатно для Windows</p>
@@ -597,7 +660,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
 <script src="app.js?v=5"></script>
 </body>
 </html>
